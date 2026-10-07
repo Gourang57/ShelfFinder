@@ -1,0 +1,80 @@
+book_id,title,author,subject,shelf
+1,The C Programming Language,"Brian W. Kernighan, Dennis M. Ritchie",Programming,PRG-001
+2,Let Us C,Yashavant Kanetkar,Programming,PRG-002
+3,Programming in ANSI C,E. Balagurusamy,Programming,PRG-003
+4,C: How to Program,"Paul Deitel, Harvey Deitel",Programming,PRG-004
+5,Object Oriented Programming with C++,E. Balagurusamy,Programming,PRG-005
+6,The C++ Programming Language,Bjarne Stroustrup,Programming,PRG-006
+7,Effective C++,Scott Meyers,Programming,PRG-007
+8,C++ Primer,"Stanley B. Lippman, Josée Lajoie, Barbara E. Moo",Programming,PRG-008
+9,Java: The Complete Reference,Herbert Schildt,Programming,PRG-009
+10,Head First Java,"Kathy Sierra, Bert Bates",Programming,PRG-010
+11,Effective Java,Joshua Bloch,Programming,PRG-011
+12,Java: How to Program,"Paul Deitel, Harvey Deitel",Programming,PRG-012
+13,Core Java Volume I: Fundamentals,Cay S. Horstmann,Programming,PRG-013
+14,Python Crash Course,Eric Matthes,Programming,PRG-014
+15,Automate the Boring Stuff with Python,Al Sweigart,Programming,PRG-015
+16,Learning Python,Mark Lutz,Programming,PRG-016
+17,Fluent Python,Luciano Ramalho,Programming,PRG-017
+18,Think Python,Allen B. Downey,Programming,PRG-018
+19,Head First Python,Paul Barry,Programming,PRG-019
+20,Eloquent JavaScript,Marijn Haverbeke,Programming,PRG-020
+21,JavaScript: The Good Parts,Douglas Crockford,Programming,PRG-021
+22,JavaScript and jQuery: Interactive Front-End Web Development,Jon Duckett,Programming,PRG-022
+23,HTML and CSS: Design and Build Websites,Jon Duckett,Programming,PRG-023
+24,Head First HTML and CSS,"Elisabeth Robson, Eric Freeman",Programming,PRG-024
+25,Learning React,"Alex Banks, Eve Porcello",Programming,PRG-025
+26,Node.js Design Patterns,"Mario Casciaro, Luciano Mammino",Programming,PRG-026
+27,PHP and MySQL Web Development,"Luke Welling, Laura Thomson",Programming,PRG-027
+28,The Go Programming Language,"Alan A. A. Donovan, Brian W. Kernighan",Programming,PRG-028
+29,The Rust Programming Language,"Steve Klabnik, Carol Nichols",Programming,PRG-029
+30,Programming Pearls,Jon Bentley,Programming,PRG-030
+31,Structure and Interpretation of Computer Programs,"Harold Abelson, Gerald Jay Sussman",Programming,PRG-031
+32,Pro Git,"Scott Chacon, Ben Straub",Programming,PRG-032
+33,The Linux Command Line,William Shotts,Programming,PRG-033
+34,UNIX: Concepts and Applications,Sumitabha Das,Programming,PRG-034
+35,Introduction to Algorithms,"Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein",Algorithms and Data Structures,ALG-001
+36,Algorithms,"Robert Sedgewick, Kevin Wayne",Algorithms and Data Structures,ALG-002
+37,The Algorithm Design Manual,Steven S. Skiena,Algorithms and Data Structures,ALG-003
+38,Algorithm Design,"Jon Kleinberg, Éva Tardos",Algorithms and Data Structures,ALG-004
+39,Grokking Algorithms,Aditya Y. Bhargava,Algorithms and Data Structures,ALG-005
+40,Algorithms Unlocked,Thomas H. Cormen,Algorithms and Data Structures,ALG-006
+41,Data Structures Using C,Reema Thareja,Algorithms and Data Structures,ALG-007
+42,Fundamentals of Data Structures in C,"Ellis Horowitz, Sartaj Sahni, Susan Anderson-Freed",Algorithms and Data Structures,ALG-008
+43,Data Structures and Algorithms in Java,Robert Lafore,Algorithms and Data Structures,ALG-009
+44,Data Structures and Algorithm Analysis in C++,Mark Allen Weiss,Algorithms and Data Structures,ALG-010
+45,Cracking the Coding Interview,Gayle Laakmann McDowell,Algorithms and Data Structures,ALG-011
+46,The Art of Computer Programming,Donald E. Knuth,Algorithms and Data Structures,ALG-012
+47,Operating System Concepts,"Abraham Silberschatz, Peter B. Galvin, Greg Gagne",Computer Systems,SYS-001
+48,Modern Operating Systems,"Andrew S. Tanenbaum, Herbert Bos",Computer Systems,SYS-002
+49,Operating Systems: Three Easy Pieces,"Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau",Computer Systems,SYS-003
+50,Operating Systems: Internals and Design Principles,William Stallings,Computer Systems,SYS-004
+51,Computer Systems: A Programmer's Perspective,"Randal E. Bryant, David R. O'Hallaron",Computer Systems,SYS-005
+52,Computer Organization and Design,"David A. Patterson, John L. Hennessy",Computer Systems,SYS-006
+53,Computer Architecture: A Quantitative Approach,"John L. Hennessy, David A. Patterson",Computer Systems,SYS-007
+54,Computer Organization and Architecture,William Stallings,Computer Systems,SYS-008
+55,Structured Computer Organization,"Andrew S. Tanenbaum, Todd Austin",Computer Systems,SYS-009
+56,Computer System Architecture,M. Morris Mano,Computer Systems,SYS-010
+57,Digital Design,"M. Morris Mano, Michael D. Ciletti",Computer Systems,SYS-011
+58,Digital Logic and Computer Design,M. Morris Mano,Computer Systems,SYS-012
+59,"Microprocessor Architecture, Programming, and Applications with the 8085",Ramesh S. Gaonkar,Computer Systems,SYS-013
+60,Computer Fundamentals,"Pradeep K. Sinha, Priti Sinha",Computer Systems,SYS-014
+61,Code: The Hidden Language of Computer Hardware and Software,Charles Petzold,Computer Systems,SYS-015
+62,Computer Networks,"Andrew S. Tanenbaum, David J. Wetherall",Networks and Security,NET-001
+63,Computer Networking: A Top-Down Approach,"James F. Kurose, Keith W. Ross",Networks and Security,NET-002
+64,Computer Networks: A Systems Approach,"Larry L. Peterson, Bruce S. Davie",Networks and Security,NET-003
+65,Data Communications and Networking,Behrouz A. Forouzan,Networks and Security,NET-004
+66,TCP/IP Illustrated,W. Richard Stevens,Networks and Security,NET-005
+67,Cryptography and Network Security,William Stallings,Networks and Security,NET-006
+68,Computer Security: Principles and Practice,"William Stallings, Lawrie Brown",Networks and Security,NET-007
+69,Applied Cryptography,Bruce Schneier,Networks and Security,NET-008
+70,The Web Application Hacker's Handbook,"Dafydd Stuttard, Marcus Pinto",Networks and Security,NET-009
+71,The Code Book,Simon Singh,Networks and Security,NET-010
+72,Database System Concepts,"Abraham Silberschatz, Henry F. Korth, S. Sudarshan",Databases,DBS-001
+73,Fundamentals of Database Systems,"Ramez Elmasri, Shamkant B. Navathe",Databases,DBS-002
+74,Database Management Systems,"Raghu Ramakrishnan, Johannes Gehrke",Databases,DBS-003
+75,An Introduction to Database Systems,C. J. Date,Databases,DBS-004
+76,Learning SQL,Alan Beaulieu,Databases,DBS-005
+77,Head First SQL,Lynn Beighley,Databases,DBS-006
+78,SQL: The Complete Reference,"James R. Groff, Paul N. Weinberg",Databases,DBS-007
+79,Designing Data-Intensive Applications,Martin Kleppmann,Databases,DBS-008
