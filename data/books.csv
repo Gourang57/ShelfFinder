@@ -78,3 +78,83 @@ book_id,title,author,subject,shelf
 77,Head First SQL,Lynn Beighley,Databases,DBS-006
 78,SQL: The Complete Reference,"James R. Groff, Paul N. Weinberg",Databases,DBS-007
 79,Designing Data-Intensive Applications,Martin Kleppmann,Databases,DBS-008
+80,Software Engineering: A Practitioner's Approach,Roger S. Pressman,Software Engineering,SWE-001
+81,Software Engineering,Ian Sommerville,Software Engineering,SWE-002
+82,Clean Code,Robert C. Martin,Software Engineering,SWE-003
+83,The Clean Coder,Robert C. Martin,Software Engineering,SWE-004
+84,Clean Architecture,Robert C. Martin,Software Engineering,SWE-005
+85,The Pragmatic Programmer,"Andrew Hunt, David Thomas",Software Engineering,SWE-006
+86,Code Complete,Steve McConnell,Software Engineering,SWE-007
+87,Refactoring: Improving the Design of Existing Code,Martin Fowler,Software Engineering,SWE-008
+88,Design Patterns: Elements of Reusable Object-Oriented Software,"Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",Software Engineering,SWE-009
+89,Head First Design Patterns,"Eric Freeman, Elisabeth Robson",Software Engineering,SWE-010
+90,Working Effectively with Legacy Code,Michael C. Feathers,Software Engineering,SWE-011
+91,Test Driven Development: By Example,Kent Beck,Software Engineering,SWE-012
+92,Domain-Driven Design,Eric Evans,Software Engineering,SWE-013
+93,The Mythical Man-Month,Frederick P. Brooks Jr.,Software Engineering,SWE-014
+94,The Phoenix Project,"Gene Kim, Kevin Behr, George Spafford",Software Engineering,SWE-015
+95,Continuous Delivery,"Jez Humble, David Farley",Software Engineering,SWE-016
+96,Don't Make Me Think,Steve Krug,Software Engineering,SWE-017
+97,The Design of Everyday Things,Don Norman,Software Engineering,SWE-018
+98,Kubernetes: Up and Running,"Brendan Burns, Joe Beda, Kelsey Hightower",Software Engineering,SWE-019
+99,"Cloud Computing: Concepts, Technology & Architecture","Thomas Erl, Ricardo Puttini, Zaigham Mahmood",Software Engineering,SWE-020
+100,Introduction to the Theory of Computation,Michael Sipser,Mathematics and Theory,MTH-001
+101,"Introduction to Automata Theory, Languages, and Computation","John E. Hopcroft, Rajeev Motwani, Jeffrey D. Ullman",Mathematics and Theory,MTH-002
+102,"Compilers: Principles, Techniques, and Tools","Alfred V. Aho, Monica S. Lam, Ravi Sethi, Jeffrey D. Ullman",Mathematics and Theory,MTH-003
+103,Discrete Mathematics and Its Applications,Kenneth H. Rosen,Mathematics and Theory,MTH-004
+104,Concrete Mathematics,"Ronald L. Graham, Donald E. Knuth, Oren Patashnik",Mathematics and Theory,MTH-005
+105,How to Solve It,George Pólya,Mathematics and Theory,MTH-006
+106,"Gödel, Escher, Bach",Douglas R. Hofstadter,Mathematics and Theory,MTH-007
+107,Types and Programming Languages,Benjamin C. Pierce,Mathematics and Theory,MTH-008
+108,Programming Language Pragmatics,Michael L. Scott,Mathematics and Theory,MTH-009
+109,Computer Graphics: Principles and Practice,"James D. Foley, Andries van Dam, Steven K. Feiner, John F. Hughes",Mathematics and Theory,MTH-010
+110,Computer Graphics: C Version,"Donald Hearn, M. Pauline Baker",Mathematics and Theory,MTH-011
+111,Numerical Methods for Engineers,"Steven C. Chapra, Raymond P. Canale",Mathematics and Theory,MTH-012
+112,Higher Engineering Mathematics,B. S. Grewal,Mathematics and Theory,MTH-013
+113,Mathematics for Machine Learning,"Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong",Mathematics and Theory,MTH-014
+114,Artificial Intelligence: A Modern Approach,"Stuart Russell, Peter Norvig",AI and Data Science,AID-001
+115,Deep Learning,"Ian Goodfellow, Yoshua Bengio, Aaron Courville",AI and Data Science,AID-002
+116,Pattern Recognition and Machine Learning,Christopher M. Bishop,AI and Data Science,AID-003
+117,Machine Learning,Tom M. Mitchell,AI and Data Science,AID-004
+118,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",Aurélien Géron,AI and Data Science,AID-005
+119,Introduction to Machine Learning with Python,"Andreas C. Müller, Sarah Guido",AI and Data Science,AID-006
+120,The Elements of Statistical Learning,"Trevor Hastie, Robert Tibshirani, Jerome Friedman",AI and Data Science,AID-007
+121,An Introduction to Statistical Learning,"Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani",AI and Data Science,AID-008
+122,Data Mining: Concepts and Techniques,"Jiawei Han, Micheline Kamber, Jian Pei",AI and Data Science,AID-009
+123,Python for Data Analysis,Wes McKinney,AI and Data Science,AID-010
+124,Introduction to Information Retrieval,"Christopher D. Manning, Prabhakar Raghavan, Hinrich Schütze",AI and Data Science,AID-011
+125,Speech and Language Processing,"Daniel Jurafsky, James H. Martin",AI and Data Science,AID-012
+126,Storytelling with Data,Cole Nussbaumer Knaflic,AI and Data Science,AID-013
+127,Naked Statistics,Charles Wheelan,AI and Data Science,AID-014
+128,The Signal and the Noise,Nate Silver,AI and Data Science,AID-015
+129,Weapons of Math Destruction,Cathy O'Neil,AI and Data Science,AID-016
+130,Algorithms to Live By,"Brian Christian, Tom Griffiths",AI and Data Science,AID-017
+131,Management Information Systems,"Kenneth C. Laudon, Jane P. Laudon",Business and Management,BUS-001
+132,"E-Commerce: Business, Technology, Society","Kenneth C. Laudon, Carol Guercio Traver",Business and Management,BUS-002
+133,Research Methodology: Methods and Techniques,C. R. Kothari,Business and Management,BUS-003
+134,Business Research Methods,"Donald R. Cooper, Pamela S. Schindler",Business and Management,BUS-004
+135,Statistics for Business and Economics,"David R. Anderson, Dennis J. Sweeney, Thomas A. Williams",Business and Management,BUS-005
+136,Principles of Marketing,"Philip Kotler, Gary Armstrong",Business and Management,BUS-006
+137,Marketing Management,"Philip Kotler, Kevin Lane Keller",Business and Management,BUS-007
+138,Financial Management: Theory and Practice,Prasanna Chandra,Business and Management,BUS-008
+139,The Lean Startup,Eric Ries,Business and Management,BUS-009
+140,Zero to One,"Peter Thiel, Blake Masters",Business and Management,BUS-010
+141,Good to Great,Jim Collins,Business and Management,BUS-011
+142,The Intelligent Investor,Benjamin Graham,Business and Management,BUS-012
+143,Rich Dad Poor Dad,Robert T. Kiyosaki,Business and Management,BUS-013
+144,The Psychology of Money,Morgan Housel,Business and Management,BUS-014
+145,Freakonomics,"Steven D. Levitt, Stephen J. Dubner",Business and Management,BUS-015
+146,"Thinking, Fast and Slow",Daniel Kahneman,Business and Management,BUS-016
+147,Atomic Habits,James Clear,Business and Management,BUS-017
+148,Deep Work,Cal Newport,Business and Management,BUS-018
+149,The 7 Habits of Highly Effective People,Stephen R. Covey,Business and Management,BUS-019
+150,How to Win Friends and Influence People,Dale Carnegie,Business and Management,BUS-020
+151,The Power of Habit,Charles Duhigg,Business and Management,BUS-021
+152,The Innovators,Walter Isaacson,General Non-fiction,GEN-001
+153,Steve Jobs,Walter Isaacson,General Non-fiction,GEN-002
+154,Hackers: Heroes of the Computer Revolution,Steven Levy,General Non-fiction,GEN-003
+155,Sapiens: A Brief History of Humankind,Yuval Noah Harari,General Non-fiction,GEN-004
+156,A Brief History of Time,Stephen Hawking,General Non-fiction,GEN-005
+157,The Selfish Gene,Richard Dawkins,General Non-fiction,GEN-006
+158,Man's Search for Meaning,Viktor E. Frankl,General Non-fiction,GEN-007
+159,Indian Polity,M. Laxmikanth,General Non-fiction,GEN-008
