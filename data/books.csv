@@ -158,3 +158,44 @@ book_id,title,author,subject,shelf
 157,The Selfish Gene,Richard Dawkins,General Non-fiction,GEN-006
 158,Man's Search for Meaning,Viktor E. Frankl,General Non-fiction,GEN-007
 159,Indian Polity,M. Laxmikanth,General Non-fiction,GEN-008
+160,Wings of Fire,"A. P. J. Abdul Kalam, Arun Tiwari",Indian Writing,IND-001
+161,Ignited Minds,A. P. J. Abdul Kalam,Indian Writing,IND-002
+162,The Discovery of India,Jawaharlal Nehru,Indian Writing,IND-003
+163,The Story of My Experiments with Truth,M. K. Gandhi,Indian Writing,IND-004
+164,India After Gandhi,Ramachandra Guha,Indian Writing,IND-005
+165,The Argumentative Indian,Amartya Sen,Indian Writing,IND-006
+166,The God of Small Things,Arundhati Roy,Indian Writing,IND-007
+167,Midnight's Children,Salman Rushdie,Indian Writing,IND-008
+168,The White Tiger,Aravind Adiga,Indian Writing,IND-009
+169,A Suitable Boy,Vikram Seth,Indian Writing,IND-010
+170,Train to Pakistan,Khushwant Singh,Indian Writing,IND-011
+171,Malgudi Days,R. K. Narayan,Indian Writing,IND-012
+172,The Guide,R. K. Narayan,Indian Writing,IND-013
+173,Godan,Premchand,Indian Writing,IND-014
+174,Gitanjali,Rabindranath Tagore,Indian Writing,IND-015
+175,The Inheritance of Loss,Kiran Desai,Indian Writing,IND-016
+176,The Namesake,Jhumpa Lahiri,Indian Writing,IND-017
+177,Interpreter of Maladies,Jhumpa Lahiri,Indian Writing,IND-018
+178,Five Point Someone,Chetan Bhagat,Indian Writing,IND-019
+179,Pride and Prejudice,Jane Austen,World Literature,LIT-001
+180,Great Expectations,Charles Dickens,World Literature,LIT-002
+181,A Tale of Two Cities,Charles Dickens,World Literature,LIT-003
+182,Jane Eyre,Charlotte Brontë,World Literature,LIT-004
+183,Wuthering Heights,Emily Brontë,World Literature,LIT-005
+184,Frankenstein,Mary Shelley,World Literature,LIT-006
+185,Dracula,Bram Stoker,World Literature,LIT-007
+186,The Adventures of Sherlock Holmes,Arthur Conan Doyle,World Literature,LIT-008
+187,Alice's Adventures in Wonderland,Lewis Carroll,World Literature,LIT-009
+188,Nineteen Eighty-Four,George Orwell,World Literature,LIT-010
+189,Animal Farm,George Orwell,World Literature,LIT-011
+190,To Kill a Mockingbird,Harper Lee,World Literature,LIT-012
+191,The Great Gatsby,F. Scott Fitzgerald,World Literature,LIT-013
+192,The Alchemist,Paulo Coelho,World Literature,LIT-014
+193,Harry Potter and the Philosopher's Stone,J. K. Rowling,World Literature,LIT-015
+194,The Hobbit,J. R. R. Tolkien,World Literature,LIT-016
+195,The Kite Runner,Khaled Hosseini,World Literature,LIT-017
+196,Life of Pi,Yann Martel,World Literature,LIT-018
+197,One Hundred Years of Solitude,Gabriel García Márquez,World Literature,LIT-019
+198,Crime and Punishment,Fyodor Dostoevsky,World Literature,LIT-020
+199,The Old Man and the Sea,Ernest Hemingway,World Literature,LIT-021
+200,Brave New World,Aldous Huxley,World Literature,LIT-022
