@@ -94,3 +94,99 @@ The build script uses `?` placeholders in its `INSERT` statements, which prevent
 | 4–7 letters      | 1               |
 | 8 or more letters | 2               |
 
+These are the default limits of the commercial search service Algolia. Short words get no tolerance because many
+short words look alike (cat, car, bat).
+
+### `SearchEngine.__init__(books)`
+
+Builds the **word index**: a dictionary from each word to the set of book ids that contain it, like the index at the back
+of a textbook. It also stores each book’s words and title length. This is done once, at start-up.
+
+### `SearchEngine.candidate_words(typed, tolerant)`
+
+Returns the catalog words that the typed word may mean, with their edit counts:
+
+1. If `typed` is in the index → `{typed: 0}`. Correct words are **trusted as typed**, so typo tolerance can never change
+   the results of a correctly spelled query.
+2. Exact mode → `{}` (no candidates).
+3. Typo-tolerant mode → every index word within `allowed_edits(typed)` changes. Words whose length differs by more than
+   the limit are skipped without computing the table (if two words differ in length by 3 letters, at least 3 changes
+   are needed).
+
+### `SearchEngine.search(query, tolerant=True)`
+
+1. `split_words(query)`, keeping at most six words.
+2. `candidate_words()` for each word.
+3. For each word, the union of the books containing any of its candidates; then the **intersection** across words,
+   so a book must match every typed word (AND logic, as most library catalogs do).
+4. For each matching book, record which spelling matched each typed word (`WordMatch`), then sort by total changes,
+   title length, and title. Return the top 10 as `SearchResult` objects.
+
+Exact and typo-tolerant search share all of this code; only step 2 differs. That is what makes the comparison fair.
+
+### `did_you_mean(query, results)`
+
+Rewrites the query with the corrections used by the best result, keeping stop words: `wings of fier` → `wings of fire`.
+It is shown as a suggestion link rather than applied silently, because a typo can turn one real word into another.
+
+## 6. `app.py`: the web application
+
+| Route                            | Function                | Shows                                                                           |
+| -------------------------------- | ----------------------- | ------------------------------------------------------------------------------- |
+| `/`                            | `search_page()`       | the search form, exact and typo-tolerant results side by side, “Did you mean” |
+| `/how-it-works`                | `how_it_works_page()` | the four steps, the limits, and the edit-distance table for two words           |
+| `/evaluation`                  | `evaluation_page()`   | the experiment results from `evaluation/results/summary.json`                 |
+| `/api/search?q=...&mode=exact` | `search_api()`        | the same search as JSON                                                         |
+| any other path                   | `page_not_found()`    | a 404 page                                                                      |
+
+Points worth knowing:
+
+- `engine = SearchEngine(load_books())` runs once, when the module is loaded, not per request.
+- `read_text()` trims input and limits it to 100 characters; `first_word()` limits the table to 20 letters.
+- Templates use Jinja2, which **escapes** everything it prints, so a query such as `<script>` is shown as text and not
+  run (protection against cross-site scripting). A test checks this.
+- `static_folder="public"` lets Flask serve `public/style.css` on your computer; on Vercel the CDN serves it.
+- `STUDENT_NAME` at the top of the file is shown in the page footer.
+
+## 7. Templates and style
+
+- `templates/base.html`: the layout shared by all pages (header, navigation, footer).
+- `templates/_results.html`: a *macro* (a reusable piece of template) that draws a list of books.
+- `templates/index.html`, `how_it_works.html`, `evaluation.html`, `not_found.html`: one file per page.
+- `public/style.css`: all styling. The site uses no JavaScript, so it works on any device and is easy to explain.
+
+## 8. `evaluation/`: the experiment
+
+| File                     | Role                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make_test_queries.py` | Draws 60 books by simple random sampling (seed 2026). For each: a correct query (first three significant title words) and a misspelled copy with one kind of typing mistake: missing, extra (neighboring key), wrong (neighboring key), swapped letters, or two mistakes, 12 books each. Adds 30 real books the library does not have. Each typo is checked to have exactly the intended number of changes. |
+| `run_evaluation.py`    | Runs all 150 queries through both methods (300 searches), records the rank of the intended book, Success@1, Success@3, results shown, false matches and time (mean of 20 repetitions). Runs McNemar’s test and a sensitivity analysis of four settings. Writes `results/`.                                                                                                                               |
+| `significance.py`      | `wilson_interval()` (95% confidence interval for a proportion) and `mcnemar_test()` (paired comparison of two methods on the same queries).                                                                                                                                                                                                                                                             |
+
+**McNemar’s test in one sentence:** only the queries where the two methods disagree matter; if both methods were equally
+good, those disagreements would split about 50–50, so a 53–0 split is extremely unlikely to be chance (p < .001).
+
+## 9. `tests/`: automated tests
+
+Run `python -m unittest discover tests -v`. The 35 tests check: text cleaning, edit distance (including the
+textbook example kitten → sitting = 3, empty words, symmetry), search behavior (AND logic, author search, ranking,
+no-tolerance for 3-letter words, correct words never corrected), statistics, every page and the API, HTML escaping,
+and the 404 page.
+
+## 10. Performance
+
+- Exact search: a dictionary lookup per word, about 0.01 ms.
+- Typo-tolerant search for a misspelled word: up to one table per catalog word (796 distinct words), reduced by the
+  length filter; about 7 ms on a laptop. Each table costs `O(m × n)` for words of length m and n.
+- For catalogs of hundreds of thousands of books, the next step would be an index of letter groups (n-grams) or a
+  BK-tree, so that most words are never compared (see the report’s recommendations).
+
+## 11. Common changes
+
+| Change                                | Where                                                         |
+| ------------------------------------- | ------------------------------------------------------------- |
+| Add or edit books                     | `data/books.csv`, then `python scripts/build_database.py` |
+| Change how many mistakes are forgiven | `allowed_edits()` in `shelffinder/search.py`              |
+| Turn the swap rule off                | `SearchEngine(books, count_swaps=False)` in `app.py`      |
+| Change example queries or footer name | constants at the top of `app.py`                            |
+| Rerun the experiment                  | `python evaluation/run_evaluation.py`                       |
