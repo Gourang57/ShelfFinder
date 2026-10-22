@@ -88,3 +88,93 @@ def two_mistakes(word, rng):
 ABSENT_BOOKS = [
     ("Harry Potter and the Chamber of Secrets", "J. K. Rowling"),
     ("The Da Vinci Code", "Dan Brown"),
+    ("Gone Girl", "Gillian Flynn"),
+    ("The Hunger Games", "Suzanne Collins"),
+    ("The Fault in Our Stars", "John Green"),
+    ("The Girl on the Train", "Paula Hawkins"),
+    ("The Hitchhiker's Guide to the Galaxy", "Douglas Adams"),
+    ("A Thousand Splendid Suns", "Khaled Hosseini"),
+    ("The Book Thief", "Markus Zusak"),
+    ("Becoming", "Michelle Obama"),
+    ("Educated", "Tara Westover"),
+    ("The Silent Patient", "Alex Michaelides"),
+    ("Where the Crawdads Sing", "Delia Owens"),
+    ("The Midnight Library", "Matt Haig"),
+    ("The Monk Who Sold His Ferrari", "Robin Sharma"),
+    ("2 States", "Chetan Bhagat"),
+    ("The Palace of Illusions", "Chitra Banerjee Divakaruni"),
+    ("The Immortals of Meluha", "Amish Tripathi"),
+    ("The Secret", "Rhonda Byrne"),
+    ("Eat That Frog!", "Brian Tracy"),
+    ("The Power of Now", "Eckhart Tolle"),
+    ("Dune", "Frank Herbert"),
+    ("The Martian", "Andy Weir"),
+    ("Ready Player One", "Ernest Cline"),
+    ("Norwegian Wood", "Haruki Murakami"),
+    ("Shantaram", "Gregory David Roberts"),
+    ("Ikigai", "Héctor García, Francesc Miralles"),
+    ("Sophie's World", "Jostein Gaarder"),
+    ("The Little Prince", "Antoine de Saint-Exupéry"),
+    ("The Shadow Lines", "Amitav Ghosh"),
+]
+
+# Kind of mistake -> (function that makes it, letter changes it should cause)
+TYPO_TYPES = {
+    "missing letter": (missing_letter, 1),
+    "extra letter": (extra_letter, 1),
+    "wrong letter": (wrong_letter, 1),
+    "swapped letters": (swapped_letters, 1),
+    "two mistakes": (two_mistakes, 2),
+}
+
+
+def make_typo(word, typo_type, rng):
+    """Apply one kind of typing mistake, retrying until it has the intended size."""
+    make, expected_changes = TYPO_TYPES[typo_type]
+    for _attempt in range(100):
+        typo = make(word, rng)
+        if typo != word and edit_distance(typo, word) == expected_changes:
+            return typo
+    raise ValueError(f"could not make a '{typo_type}' typo for {word!r}")
+
+
+def build_queries(books, rng):
+    """Return the list of query rows (two per sampled book)."""
+    engine = SearchEngine(books)  # used only to check whether a typo is a real catalog word
+    sample = rng.sample(books, SAMPLE_SIZE)  # simple random sampling without replacement
+    type_names = list(TYPO_TYPES)
+    rows = []
+
+    for position, book in enumerate(sample):
+        words = split_words(book.title)[:WORDS_PER_QUERY]
+        typo_type = type_names[position % len(type_names)]  # 12 books per kind of mistake
+
+        long_words = [word for word in words if len(word) >= 4 and letter_positions(word)]
+        original = rng.choice(long_words) if long_words else max(words, key=len)
+        typo = make_typo(original, typo_type, rng)
+        misspelled = list(words)
+        misspelled[words.index(original)] = typo
+
+        common = {"book_id": book.book_id, "book_title": book.title}
+        rows.append(
+            {
+                **common,
+                "query_id": f"Q{len(rows) + 1:03d}",
+                "query_type": "correct",
+                "typo_type": "none",
+                "original_word": "",
+                "typed_word": "",
+                "real_word_error": "",
+                "query": " ".join(words),
+            }
+        )
+        rows.append(
+            {
+                **common,
+                "query_id": f"Q{len(rows) + 1:03d}",
+                "query_type": "misspelled",
+                "typo_type": typo_type,
+                "original_word": original,
+                "typed_word": typo,
+                # A typo that happens to be another catalog word cannot be
+                # caught, because correctly spelled words are trusted as typed.
