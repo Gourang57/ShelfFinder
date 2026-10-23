@@ -178,3 +178,48 @@ def build_queries(books, rng):
                 "typed_word": typo,
                 # A typo that happens to be another catalog word cannot be
                 # caught, because correctly spelled words are trusted as typed.
+                "real_word_error": "yes" if typo in engine.word_index else "no",
+                "query": " ".join(misspelled),
+            }
+        )
+
+    catalog_titles = {normalize(book.title) for book in books}
+    for title, _author in ABSENT_BOOKS:
+        if normalize(title) in catalog_titles:
+            raise ValueError(f"'{title}' is in the catalog, so it cannot be an absent book")
+        rows.append(
+            {
+                "query_id": f"Q{len(rows) + 1:03d}",
+                "book_id": "",
+                "book_title": title,
+                "query_type": "absent",
+                "typo_type": "none",
+                "original_word": "",
+                "typed_word": "",
+                "real_word_error": "",
+                "query": " ".join(split_words(title)[:WORDS_PER_QUERY]),
+            }
+        )
+    return rows
+
+
+COLUMNS = [
+    "query_id", "book_id", "query_type", "typo_type", "original_word",
+    "typed_word", "real_word_error", "query", "book_title",
+]
+
+
+def main():
+    rows = build_queries(load_books(), random.Random(SEED))
+    with open(OUTPUT_PATH, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(
+        f"Wrote {len(rows)} queries ({SAMPLE_SIZE} sampled books x 2, "
+        f"plus {len(ABSENT_BOOKS)} books the library does not have) to {OUTPUT_PATH.name}."
+    )
+
+
+if __name__ == "__main__":
+    main()

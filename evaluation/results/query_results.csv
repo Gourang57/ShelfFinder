@@ -1,0 +1,50 @@
+query_id,query_type,typo_type,method,query,book_title,rank,success_at_1,success_at_3,results,wrong_first_result,false_match,top_result,time_ms
+Q001,correct,none,exact,structure interpretation computer,Structure and Interpretation of Computer Programs,1,True,True,1,False,False,Structure and Interpretation of Computer Programs,0.0102
+Q001,correct,none,tolerant,structure interpretation computer,Structure and Interpretation of Computer Programs,1,True,True,1,False,False,Structure and Interpretation of Computer Programs,0.0099
+Q002,misspelled,missing letter,exact,structure interpreation computer,Structure and Interpretation of Computer Programs,,False,False,0,False,False,,0.0058
+Q002,misspelled,missing letter,tolerant,structure interpreation computer,Structure and Interpretation of Computer Programs,1,True,True,1,False,False,Structure and Interpretation of Computer Programs,3.0947
+Q003,correct,none,exact,clean code,Clean Code,1,True,True,1,False,False,Clean Code,0.0067
+Q003,correct,none,tolerant,clean code,Clean Code,1,True,True,1,False,False,Clean Code,0.0065
+Q004,misspelled,extra letter,exact,clean coded,Clean Code,,False,False,0,False,False,,0.0035
+Q004,misspelled,extra letter,tolerant,clean coded,Clean Code,1,True,True,2,False,False,Clean Code,4.5993
+Q005,correct,none,exact,weapons math destruction,Weapons of Math Destruction,1,True,True,1,False,False,Weapons of Math Destruction,0.0093
+Q005,correct,none,tolerant,weapons math destruction,Weapons of Math Destruction,1,True,True,1,False,False,Weapons of Math Destruction,0.0092
+Q006,misspelled,wrong letter,exact,weapons math destructuon,Weapons of Math Destruction,,False,False,0,False,False,,0.0052
+Q006,misspelled,wrong letter,tolerant,weapons math destructuon,Weapons of Math Destruction,1,True,True,1,False,False,Weapons of Math Destruction,6.4240
+Q007,correct,none,exact,e commerce business,"E-Commerce: Business, Technology, Society",1,True,True,1,False,False,"E-Commerce: Business, Technology, Society",0.0089
+Q007,correct,none,tolerant,e commerce business,"E-Commerce: Business, Technology, Society",1,True,True,1,False,False,"E-Commerce: Business, Technology, Society",0.0088
+Q008,misspelled,swapped letters,exact,e cmomerce business,"E-Commerce: Business, Technology, Society",,False,False,0,False,False,,0.0048
+Q008,misspelled,swapped letters,tolerant,e cmomerce business,"E-Commerce: Business, Technology, Society",1,True,True,1,False,False,"E-Commerce: Business, Technology, Society",11.2609
+Q009,correct,none,exact,god small things,The God of Small Things,1,True,True,1,False,False,The God of Small Things,0.0088
+Q009,correct,none,tolerant,god small things,The God of Small Things,1,True,True,1,False,False,The God of Small Things,0.0086
+Q010,misspelled,two mistakes,exact,god smao things,The God of Small Things,,False,False,0,False,False,,0.0045
+Q010,misspelled,two mistakes,tolerant,god smao things,The God of Small Things,,False,False,0,False,False,,2.3255
+Q011,correct,none,exact,php mysql web,PHP and MySQL Web Development,1,True,True,1,False,False,PHP and MySQL Web Development,0.0089
+Q011,correct,none,tolerant,php mysql web,PHP and MySQL Web Development,1,True,True,1,False,False,PHP and MySQL Web Development,0.0086
+Q012,misspelled,missing letter,exact,php mysl web,PHP and MySQL Web Development,,False,False,0,False,False,,0.0044
+Q012,misspelled,missing letter,tolerant,php mysl web,PHP and MySQL Web Development,1,True,True,1,False,False,PHP and MySQL Web Development,2.2854
+Q013,correct,none,exact,digital logic computer,Digital Logic and Computer Design,1,True,True,1,False,False,Digital Logic and Computer Design,0.0092
+Q013,correct,none,tolerant,digital logic computer,Digital Logic and Computer Design,1,True,True,1,False,False,Digital Logic and Computer Design,0.0092
+Q014,misspelled,extra letter,exact,digitalk logic computer,Digital Logic and Computer Design,,False,False,0,False,False,,0.0052
+Q014,misspelled,extra letter,tolerant,digitalk logic computer,Digital Logic and Computer Design,1,True,True,1,False,False,Digital Logic and Computer Design,11.4081
+Q015,correct,none,exact,hackers heroes computer,Hackers: Heroes of the Computer Revolution,1,True,True,1,False,False,Hackers: Heroes of the Computer Revolution,0.0094
+Q015,correct,none,tolerant,hackers heroes computer,Hackers: Heroes of the Computer Revolution,1,True,True,1,False,False,Hackers: Heroes of the Computer Revolution,0.0093
+Q016,misspelled,wrong letter,exact,hackers heroes computef,Hackers: Heroes of the Computer Revolution,,False,False,0,False,False,,0.0051
+Q016,misspelled,wrong letter,tolerant,hackers heroes computef,Hackers: Heroes of the Computer Revolution,1,True,True,1,False,False,Hackers: Heroes of the Computer Revolution,11.2227
+Q017,correct,none,exact,wings fire,Wings of Fire,1,True,True,1,False,False,Wings of Fire,0.0068
+Q017,correct,none,tolerant,wings fire,Wings of Fire,1,True,True,1,False,False,Wings of Fire,0.0064
+Q018,misspelled,swapped letters,exact,wings fier,Wings of Fire,,False,False,0,False,False,,0.0033
+Q018,misspelled,swapped letters,tolerant,wings fier,Wings of Fire,1,True,True,1,False,False,Wings of Fire,2.3043
+Q019,correct,none,exact,rich dad poor,Rich Dad Poor Dad,1,True,True,1,False,False,Rich Dad Poor Dad,0.0084
+Q019,correct,none,tolerant,rich dad poor,Rich Dad Poor Dad,1,True,True,1,False,False,Rich Dad Poor Dad,0.0082
+Q020,misspelled,two mistakes,exact,rich dad pofo,Rich Dad Poor Dad,,False,False,0,False,False,,0.0043
+Q020,misspelled,two mistakes,tolerant,rich dad pofo,Rich Dad Poor Dad,,False,False,0,False,False,,2.2766
+Q021,correct,none,exact,programming language pragmatics,Programming Language Pragmatics,1,True,True,1,False,False,Programming Language Pragmatics,0.0103
+Q021,correct,none,tolerant,programming language pragmatics,Programming Language Pragmatics,1,True,True,1,False,False,Programming Language Pragmatics,0.0097
+Q022,misspelled,missing letter,exact,progamming language pragmatics,Programming Language Pragmatics,,False,False,0,False,False,,0.0056
+Q022,misspelled,missing letter,tolerant,progamming language pragmatics,Programming Language Pragmatics,1,True,True,1,False,False,Programming Language Pragmatics,8.5591
+Q023,correct,none,exact,atomic habits,Atomic Habits,1,True,True,1,False,False,Atomic Habits,0.0068
+Q023,correct,none,tolerant,atomic habits,Atomic Habits,1,True,True,1,False,False,Atomic Habits,0.0066
+Q024,misspelled,extra letter,exact,atomic hgabits,Atomic Habits,,False,False,0,False,False,,0.0036
+Q024,misspelled,extra letter,tolerant,atomic hgabits,Atomic Habits,1,True,True,1,False,False,Atomic Habits,7.2746
+Q025,correct,none,exact,good great,Good to Great,1,True,True,1,False,False,Good to Great,0.0067
