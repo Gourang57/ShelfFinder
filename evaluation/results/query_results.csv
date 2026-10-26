@@ -48,3 +48,103 @@ Q023,correct,none,tolerant,atomic habits,Atomic Habits,1,True,True,1,False,False
 Q024,misspelled,extra letter,exact,atomic hgabits,Atomic Habits,,False,False,0,False,False,,0.0036
 Q024,misspelled,extra letter,tolerant,atomic hgabits,Atomic Habits,1,True,True,1,False,False,Atomic Habits,7.2746
 Q025,correct,none,exact,good great,Good to Great,1,True,True,1,False,False,Good to Great,0.0067
+Q025,correct,none,tolerant,good great,Good to Great,1,True,True,1,False,False,Good to Great,0.0063
+Q026,misspelled,wrong letter,exact,gooc great,Good to Great,,False,False,0,False,False,,0.0033
+Q026,misspelled,wrong letter,tolerant,gooc great,Good to Great,1,True,True,1,False,False,Good to Great,2.2803
+Q027,correct,none,exact,storytelling data,Storytelling with Data,1,True,True,1,False,False,Storytelling with Data,0.0069
+Q027,correct,none,tolerant,storytelling data,Storytelling with Data,1,True,True,1,False,False,Storytelling with Data,0.0068
+Q028,misspelled,swapped letters,exact,storytelling dtaa,Storytelling with Data,,False,False,0,False,False,,0.0038
+Q028,misspelled,swapped letters,tolerant,storytelling dtaa,Storytelling with Data,1,True,True,1,False,False,Storytelling with Data,2.3134
+Q029,correct,none,exact,power habit,The Power of Habit,1,True,True,1,False,False,The Power of Habit,0.0065
+Q029,correct,none,tolerant,power habit,The Power of Habit,1,True,True,1,False,False,The Power of Habit,0.0065
+Q030,misspelled,two mistakes,exact,powrd habit,The Power of Habit,,False,False,0,False,False,,0.0034
+Q030,misspelled,two mistakes,tolerant,powrd habit,The Power of Habit,,False,False,0,False,False,,4.5364
+Q031,correct,none,exact,mathematics machine learning,Mathematics for Machine Learning,1,True,True,1,False,False,Mathematics for Machine Learning,0.0096
+Q031,correct,none,tolerant,mathematics machine learning,Mathematics for Machine Learning,1,True,True,1,False,False,Mathematics for Machine Learning,0.0094
+Q032,misspelled,missing letter,exact,mathematics machne learning,Mathematics for Machine Learning,,False,False,0,False,False,,0.0053
+Q032,misspelled,missing letter,tolerant,mathematics machne learning,Mathematics for Machine Learning,1,True,True,1,False,False,Mathematics for Machine Learning,6.3528
+Q033,correct,none,exact,computer networks,Computer Networks,1,True,True,2,False,False,Computer Networks,0.0100
+Q033,correct,none,tolerant,computer networks,Computer Networks,1,True,True,2,False,False,Computer Networks,0.0097
+Q034,misspelled,extra letter,exact,compuhter networks,Computer Networks,,False,False,0,False,False,,0.0039
+Q034,misspelled,extra letter,tolerant,compuhter networks,Computer Networks,1,True,True,2,False,False,Computer Networks,9.8069
+Q035,correct,none,exact,c programming language,The C Programming Language,1,True,True,1,False,False,The C Programming Language,0.0092
+Q035,correct,none,tolerant,c programming language,The C Programming Language,1,True,True,1,False,False,The C Programming Language,0.0090
+Q036,misspelled,wrong letter,exact,c programming lznguage,The C Programming Language,,False,False,0,False,False,,0.0051
+Q036,misspelled,wrong letter,tolerant,c programming lznguage,The C Programming Language,1,True,True,2,False,False,The C Programming Language,11.1776
+Q037,correct,none,exact,mans search meaning,Man's Search for Meaning,1,True,True,1,False,False,Man's Search for Meaning,0.0087
+Q037,correct,none,tolerant,mans search meaning,Man's Search for Meaning,1,True,True,1,False,False,Man's Search for Meaning,0.0085
+Q038,misspelled,swapped letters,exact,mans search meanign,Man's Search for Meaning,,False,False,0,False,False,,0.0047
+Q038,misspelled,swapped letters,tolerant,mans search meanign,Man's Search for Meaning,1,True,True,1,False,False,Man's Search for Meaning,7.2990
+Q039,correct,none,exact,javascript good parts,JavaScript: The Good Parts,1,True,True,1,False,False,JavaScript: The Good Parts,0.0088
+Q039,correct,none,tolerant,javascript good parts,JavaScript: The Good Parts,1,True,True,1,False,False,JavaScript: The Good Parts,0.0104
+Q040,misspelled,two mistakes,exact,javascript good pzrtrs,JavaScript: The Good Parts,,False,False,0,False,False,,0.0053
+Q040,misspelled,two mistakes,tolerant,javascript good pzrtrs,JavaScript: The Good Parts,,False,False,0,False,False,,6.3247
+Q041,correct,none,exact,rust programming language,The Rust Programming Language,1,True,True,1,False,False,The Rust Programming Language,0.0173
+Q041,correct,none,tolerant,rust programming language,The Rust Programming Language,1,True,True,1,False,False,The Rust Programming Language,0.0092
+Q042,misspelled,missing letter,exact,rust programming langage,The Rust Programming Language,,False,False,0,False,False,,0.0051
+Q042,misspelled,missing letter,tolerant,rust programming langage,The Rust Programming Language,1,True,True,1,False,False,The Rust Programming Language,7.3590
+Q043,correct,none,exact,database management systems,Database Management Systems,1,True,True,1,False,False,Database Management Systems,0.0097
+Q043,correct,none,tolerant,database management systems,Database Management Systems,1,True,True,1,False,False,Database Management Systems,0.0093
+Q044,misspelled,extra letter,exact,database managewment systems,Database Management Systems,,False,False,0,False,False,,0.0054
+Q044,misspelled,extra letter,tolerant,database managewment systems,Database Management Systems,1,True,True,1,False,False,Database Management Systems,6.4150
+Q045,correct,none,exact,node js design,Node.js Design Patterns,1,True,True,1,False,False,Node.js Design Patterns,0.0086
+Q045,correct,none,tolerant,node js design,Node.js Design Patterns,1,True,True,1,False,False,Node.js Design Patterns,0.0086
+Q046,misspelled,wrong letter,exact,nodr js design,Node.js Design Patterns,,False,False,0,False,False,,0.0046
+Q046,misspelled,wrong letter,tolerant,nodr js design,Node.js Design Patterns,1,True,True,1,False,False,Node.js Design Patterns,2.2729
+Q047,correct,none,exact,pattern recognition machine,Pattern Recognition and Machine Learning,1,True,True,1,False,False,Pattern Recognition and Machine Learning,0.0094
+Q047,correct,none,tolerant,pattern recognition machine,Pattern Recognition and Machine Learning,1,True,True,1,False,False,Pattern Recognition and Machine Learning,0.0092
+Q048,misspelled,swapped letters,exact,pattern ercognition machine,Pattern Recognition and Machine Learning,,False,False,0,False,False,,0.0053
+Q048,misspelled,swapped letters,tolerant,pattern ercognition machine,Pattern Recognition and Machine Learning,1,True,True,1,False,False,Pattern Recognition and Machine Learning,6.4404
+Q049,correct,none,exact,programming ansi c,Programming in ANSI C,1,True,True,1,False,False,Programming in ANSI C,0.0089
+Q049,correct,none,tolerant,programming ansi c,Programming in ANSI C,1,True,True,1,False,False,Programming in ANSI C,0.0088
+Q050,misspelled,two mistakes,exact,preograming ansi c,Programming in ANSI C,,False,False,0,False,False,,0.0047
+Q050,misspelled,two mistakes,tolerant,preograming ansi c,Programming in ANSI C,1,True,True,1,False,False,Programming in ANSI C,6.4155
+Q051,correct,none,exact,alices adventures wonderland,Alice's Adventures in Wonderland,1,True,True,1,False,False,Alice's Adventures in Wonderland,0.0095
+Q051,correct,none,tolerant,alices adventures wonderland,Alice's Adventures in Wonderland,1,True,True,1,False,False,Alice's Adventures in Wonderland,0.0092
+Q052,misspelled,missing letter,exact,alices advenures wonderland,Alice's Adventures in Wonderland,,False,False,0,False,False,,0.0053
+Q052,misspelled,missing letter,tolerant,alices advenures wonderland,Alice's Adventures in Wonderland,1,True,True,1,False,False,Alice's Adventures in Wonderland,9.8391
+Q053,correct,none,exact,gitanjali,Gitanjali,1,True,True,1,False,False,Gitanjali,0.0048
+Q053,correct,none,tolerant,gitanjali,Gitanjali,1,True,True,1,False,False,Gitanjali,0.0047
+Q054,misspelled,extra letter,exact,gyitanjali,Gitanjali,,False,False,0,False,False,,0.0026
+Q054,misspelled,extra letter,tolerant,gyitanjali,Gitanjali,1,True,True,1,False,False,Gitanjali,9.3609
+Q055,correct,none,exact,software engineering,Software Engineering,1,True,True,2,False,False,Software Engineering,0.0101
+Q055,correct,none,tolerant,software engineering,Software Engineering,1,True,True,2,False,False,Software Engineering,0.0098
+Q056,misspelled,wrong letter,exact,software enbineering,Software Engineering,,False,False,0,False,False,,0.0040
+Q056,misspelled,wrong letter,tolerant,software enbineering,Software Engineering,1,True,True,2,False,False,Software Engineering,6.5169
+Q057,correct,none,exact,computer organization architecture,Computer Organization and Architecture,1,True,True,1,False,False,Computer Organization and Architecture,0.0100
+Q057,correct,none,tolerant,computer organization architecture,Computer Organization and Architecture,1,True,True,1,False,False,Computer Organization and Architecture,0.0098
+Q058,misspelled,swapped letters,exact,comupter organization architecture,Computer Organization and Architecture,,False,False,0,False,False,,0.0058
+Q058,misspelled,swapped letters,tolerant,comupter organization architecture,Computer Organization and Architecture,1,True,True,1,False,False,Computer Organization and Architecture,11.4216
+Q059,correct,none,exact,compilers principles techniques,"Compilers: Principles, Techniques, and Tools",1,True,True,1,False,False,"Compilers: Principles, Techniques, and Tools",0.0097
+Q059,correct,none,tolerant,compilers principles techniques,"Compilers: Principles, Techniques, and Tools",1,True,True,1,False,False,"Compilers: Principles, Techniques, and Tools",0.0099
+Q060,misspelled,two mistakes,exact,compilers principles tdchniquess,"Compilers: Principles, Techniques, and Tools",,False,False,0,False,False,,0.0057
+Q060,misspelled,two mistakes,tolerant,compilers principles tdchniquess,"Compilers: Principles, Techniques, and Tools",1,True,True,1,False,False,"Compilers: Principles, Techniques, and Tools",6.4849
+Q061,correct,none,exact,data communications networking,Data Communications and Networking,1,True,True,1,False,False,Data Communications and Networking,0.0097
+Q061,correct,none,tolerant,data communications networking,Data Communications and Networking,1,True,True,1,False,False,Data Communications and Networking,0.0094
+Q062,misspelled,missing letter,exact,data communications neworking,Data Communications and Networking,,False,False,0,False,False,,0.0055
+Q062,misspelled,missing letter,tolerant,data communications neworking,Data Communications and Networking,1,True,True,1,False,False,Data Communications and Networking,9.9233
+Q063,correct,none,exact,working effectively legacy,Working Effectively with Legacy Code,1,True,True,1,False,False,Working Effectively with Legacy Code,0.0094
+Q063,correct,none,tolerant,working effectively legacy,Working Effectively with Legacy Code,1,True,True,1,False,False,Working Effectively with Legacy Code,0.0091
+Q064,misspelled,extra letter,exact,workingb effectively legacy,Working Effectively with Legacy Code,,False,False,0,False,False,,0.0053
+Q064,misspelled,extra letter,tolerant,workingb effectively legacy,Working Effectively with Legacy Code,1,True,True,1,False,False,Working Effectively with Legacy Code,11.2522
+Q065,correct,none,exact,domain driven design,Domain-Driven Design,1,True,True,1,False,False,Domain-Driven Design,0.0088
+Q065,correct,none,tolerant,domain driven design,Domain-Driven Design,1,True,True,1,False,False,Domain-Driven Design,0.0086
+Q066,misspelled,wrong letter,exact,domain drivdn design,Domain-Driven Design,,False,False,0,False,False,,0.0048
+Q066,misspelled,wrong letter,tolerant,domain drivdn design,Domain-Driven Design,1,True,True,1,False,False,Domain-Driven Design,6.3262
+Q067,correct,none,exact,design everyday things,The Design of Everyday Things,1,True,True,1,False,False,The Design of Everyday Things,0.0091
+Q067,correct,none,tolerant,design everyday things,The Design of Everyday Things,1,True,True,1,False,False,The Design of Everyday Things,0.0088
+Q068,misspelled,swapped letters,exact,design everydya things,The Design of Everyday Things,,False,False,0,False,False,,0.0049
+Q068,misspelled,swapped letters,tolerant,design everydya things,The Design of Everyday Things,1,True,True,1,False,False,The Design of Everyday Things,11.2696
+Q069,correct,none,exact,one hundred years,One Hundred Years of Solitude,1,True,True,1,False,False,One Hundred Years of Solitude,0.0089
+Q069,correct,none,tolerant,one hundred years,One Hundred Years of Solitude,1,True,True,1,False,False,One Hundred Years of Solitude,0.0088
+Q070,misspelled,two mistakes,exact,one hgudnred years,One Hundred Years of Solitude,,False,False,0,False,False,,0.0050
+Q070,misspelled,two mistakes,tolerant,one hgudnred years,One Hundred Years of Solitude,1,True,True,1,False,False,One Hundred Years of Solitude,11.2256
+Q071,correct,none,exact,india after gandhi,India After Gandhi,1,True,True,1,False,False,India After Gandhi,0.0088
+Q071,correct,none,tolerant,india after gandhi,India After Gandhi,1,True,True,1,False,False,India After Gandhi,0.0085
+Q072,misspelled,missing letter,exact,ndia after gandhi,India After Gandhi,,False,False,0,False,False,,0.0046
+Q072,misspelled,missing letter,tolerant,ndia after gandhi,India After Gandhi,1,True,True,1,False,False,India After Gandhi,2.2981
+Q073,correct,none,exact,eloquent javascript,Eloquent JavaScript,1,True,True,1,False,False,Eloquent JavaScript,0.0074
+Q073,correct,none,tolerant,eloquent javascript,Eloquent JavaScript,1,True,True,1,False,False,Eloquent JavaScript,0.0071
+Q074,misspelled,extra letter,exact,eloquent javascxript,Eloquent JavaScript,,False,False,0,False,False,,0.0040
+Q074,misspelled,extra letter,tolerant,eloquent javascxript,Eloquent JavaScript,1,True,True,1,False,False,Eloquent JavaScript,6.3797
+Q075,correct,none,exact,design patterns elements,Design Patterns: Elements of Reusable Object-Oriented Software,1,True,True,1,False,False,Design Patterns: Elements of Reusable Object-Oriented Software,0.0091
