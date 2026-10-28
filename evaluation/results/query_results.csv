@@ -148,3 +148,103 @@ Q073,correct,none,tolerant,eloquent javascript,Eloquent JavaScript,1,True,True,1
 Q074,misspelled,extra letter,exact,eloquent javascxript,Eloquent JavaScript,,False,False,0,False,False,,0.0040
 Q074,misspelled,extra letter,tolerant,eloquent javascxript,Eloquent JavaScript,1,True,True,1,False,False,Eloquent JavaScript,6.3797
 Q075,correct,none,exact,design patterns elements,Design Patterns: Elements of Reusable Object-Oriented Software,1,True,True,1,False,False,Design Patterns: Elements of Reusable Object-Oriented Software,0.0091
+Q075,correct,none,tolerant,design patterns elements,Design Patterns: Elements of Reusable Object-Oriented Software,1,True,True,1,False,False,Design Patterns: Elements of Reusable Object-Oriented Software,0.0090
+Q076,misspelled,wrong letter,exact,desihn patterns elements,Design Patterns: Elements of Reusable Object-Oriented Software,,False,False,0,False,False,,0.0051
+Q076,misspelled,wrong letter,tolerant,desihn patterns elements,Design Patterns: Elements of Reusable Object-Oriented Software,1,True,True,1,False,False,Design Patterns: Elements of Reusable Object-Oriented Software,6.4037
+Q077,correct,none,exact,html css design,HTML and CSS: Design and Build Websites,1,True,True,1,False,False,HTML and CSS: Design and Build Websites,0.0090
+Q077,correct,none,tolerant,html css design,HTML and CSS: Design and Build Websites,1,True,True,1,False,False,HTML and CSS: Design and Build Websites,0.0105
+Q078,misspelled,swapped letters,exact,html css deisgn,HTML and CSS: Design and Build Websites,,False,False,0,False,False,,0.0067
+Q078,misspelled,swapped letters,tolerant,html css deisgn,HTML and CSS: Design and Build Websites,1,True,True,1,False,False,HTML and CSS: Design and Build Websites,6.3508
+Q079,correct,none,exact,great gatsby,The Great Gatsby,1,True,True,1,False,False,The Great Gatsby,0.0067
+Q079,correct,none,tolerant,great gatsby,The Great Gatsby,1,True,True,1,False,False,The Great Gatsby,0.0064
+Q080,misspelled,two mistakes,exact,great gatdy,The Great Gatsby,,False,False,0,False,False,,0.0034
+Q080,misspelled,two mistakes,tolerant,great gatdy,The Great Gatsby,,False,False,0,False,False,,4.5417
+Q081,correct,none,exact,financial management theory,Financial Management: Theory and Practice,1,True,True,1,False,False,Financial Management: Theory and Practice,0.0094
+Q081,correct,none,tolerant,financial management theory,Financial Management: Theory and Practice,1,True,True,1,False,False,Financial Management: Theory and Practice,0.0091
+Q082,misspelled,missing letter,exact,financial management teory,Financial Management: Theory and Practice,,False,False,0,False,False,,0.0052
+Q082,misspelled,missing letter,tolerant,financial management teory,Financial Management: Theory and Practice,1,True,True,1,False,False,Financial Management: Theory and Practice,4.7099
+Q083,correct,none,exact,introduction database systems,An Introduction to Database Systems,1,True,True,1,False,False,An Introduction to Database Systems,0.0095
+Q083,correct,none,tolerant,introduction database systems,An Introduction to Database Systems,1,True,True,1,False,False,An Introduction to Database Systems,0.0094
+Q084,misspelled,extra letter,exact,introductioon database systems,An Introduction to Database Systems,,False,False,0,False,False,,0.0056
+Q084,misspelled,extra letter,tolerant,introductioon database systems,An Introduction to Database Systems,1,True,True,1,False,False,An Introduction to Database Systems,2.9863
+Q085,correct,none,exact,pride prejudice,Pride and Prejudice,1,True,True,1,False,False,Pride and Prejudice,0.0069
+Q085,correct,none,tolerant,pride prejudice,Pride and Prejudice,1,True,True,1,False,False,Pride and Prejudice,0.0067
+Q086,misspelled,wrong letter,exact,pride prejufice,Pride and Prejudice,,False,False,0,False,False,,0.0037
+Q086,misspelled,wrong letter,tolerant,pride prejufice,Pride and Prejudice,1,True,True,1,False,False,Pride and Prejudice,9.8204
+Q087,correct,none,exact,hands machine learning,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",1,True,True,1,False,False,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",0.0093
+Q087,correct,none,tolerant,hands machine learning,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",1,True,True,1,False,False,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",0.0090
+Q088,misspelled,swapped letters,exact,hands machine laerning,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",,False,False,0,False,False,,0.0049
+Q088,misspelled,swapped letters,tolerant,hands machine laerning,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",1,True,True,1,False,False,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",11.3019
+Q089,correct,none,exact,algorithm design manual,The Algorithm Design Manual,1,True,True,1,False,False,The Algorithm Design Manual,0.0091
+Q089,correct,none,tolerant,algorithm design manual,The Algorithm Design Manual,1,True,True,1,False,False,The Algorithm Design Manual,0.0090
+Q090,misspelled,two mistakes,exact,algorithm design nanal,The Algorithm Design Manual,,False,False,0,False,False,,0.0051
+Q090,misspelled,two mistakes,tolerant,algorithm design nanal,The Algorithm Design Manual,,False,False,0,False,False,,4.6018
+Q091,correct,none,exact,deep work,Deep Work,1,True,True,1,False,False,Deep Work,0.0065
+Q091,correct,none,tolerant,deep work,Deep Work,1,True,True,1,False,False,Deep Work,0.0064
+Q092,misspelled,missing letter,exact,eep work,Deep Work,,False,False,0,False,False,,0.0031
+Q092,misspelled,missing letter,tolerant,eep work,Deep Work,,False,False,0,False,False,,0.3168
+Q093,correct,none,exact,software engineering practitioners,Software Engineering: A Practitioner's Approach,1,True,True,1,False,False,Software Engineering: A Practitioner's Approach,0.0098
+Q093,correct,none,tolerant,software engineering practitioners,Software Engineering: A Practitioner's Approach,1,True,True,1,False,False,Software Engineering: A Practitioner's Approach,0.0097
+Q094,misspelled,extra letter,exact,software engineering practitioiners,Software Engineering: A Practitioner's Approach,,False,False,0,False,False,,0.0059
+Q094,misspelled,extra letter,tolerant,software engineering practitioiners,Software Engineering: A Practitioner's Approach,1,True,True,1,False,False,Software Engineering: A Practitioner's Approach,1.6420
+Q095,correct,none,exact,effective c++,Effective C++,1,True,True,1,False,False,Effective C++,0.0068
+Q095,correct,none,tolerant,effective c++,Effective C++,1,True,True,1,False,False,Effective C++,0.0065
+Q096,misspelled,wrong letter,exact,effdctive c++,Effective C++,,False,False,0,False,False,,0.0037
+Q096,misspelled,wrong letter,tolerant,effdctive c++,Effective C++,1,True,True,1,False,False,Effective C++,9.7782
+Q097,correct,none,exact,continuous delivery,Continuous Delivery,1,True,True,1,False,False,Continuous Delivery,0.0070
+Q097,correct,none,tolerant,continuous delivery,Continuous Delivery,1,True,True,1,False,False,Continuous Delivery,0.0069
+Q098,misspelled,swapped letters,exact,cotninuous delivery,Continuous Delivery,,False,False,0,False,False,,0.0039
+Q098,misspelled,swapped letters,tolerant,cotninuous delivery,Continuous Delivery,1,True,True,1,False,False,Continuous Delivery,8.5396
+Q099,correct,none,exact,phoenix project,The Phoenix Project,1,True,True,1,False,False,The Phoenix Project,0.0068
+Q099,correct,none,tolerant,phoenix project,The Phoenix Project,1,True,True,1,False,False,The Phoenix Project,0.0068
+Q100,misspelled,two mistakes,exact,phoemixz project,The Phoenix Project,,False,False,0,False,False,,0.0037
+Q100,misspelled,two mistakes,tolerant,phoemixz project,The Phoenix Project,1,True,True,1,False,False,The Phoenix Project,11.5482
+Q101,correct,none,exact,introduction machine learning,Introduction to Machine Learning with Python,1,True,True,1,False,False,Introduction to Machine Learning with Python,0.0097
+Q101,correct,none,tolerant,introduction machine learning,Introduction to Machine Learning with Python,1,True,True,1,False,False,Introduction to Machine Learning with Python,0.0094
+Q102,misspelled,missing letter,exact,introduction mahine learning,Introduction to Machine Learning with Python,,False,False,0,False,False,,0.0054
+Q102,misspelled,missing letter,tolerant,introduction mahine learning,Introduction to Machine Learning with Python,1,True,True,1,False,False,Introduction to Machine Learning with Python,6.3695
+Q103,correct,none,exact,computer graphics principles,Computer Graphics: Principles and Practice,1,True,True,1,False,False,Computer Graphics: Principles and Practice,0.0096
+Q103,correct,none,tolerant,computer graphics principles,Computer Graphics: Principles and Practice,1,True,True,1,False,False,Computer Graphics: Principles and Practice,0.0094
+Q104,misspelled,extra letter,exact,computyer graphics principles,Computer Graphics: Principles and Practice,,False,False,0,False,False,,0.0055
+Q104,misspelled,extra letter,tolerant,computyer graphics principles,Computer Graphics: Principles and Practice,1,True,True,1,False,False,Computer Graphics: Principles and Practice,9.8006
+Q105,correct,none,exact,head first html,Head First HTML and CSS,1,True,True,1,False,False,Head First HTML and CSS,0.0119
+Q105,correct,none,tolerant,head first html,Head First HTML and CSS,1,True,True,1,False,False,Head First HTML and CSS,0.0085
+Q106,misspelled,wrong letter,exact,head firdt html,Head First HTML and CSS,,False,False,0,False,False,,0.0045
+Q106,misspelled,wrong letter,tolerant,head firdt html,Head First HTML and CSS,1,True,True,1,False,False,Head First HTML and CSS,4.5470
+Q107,correct,none,exact,discrete mathematics its,Discrete Mathematics and Its Applications,1,True,True,1,False,False,Discrete Mathematics and Its Applications,0.0090
+Q107,correct,none,tolerant,discrete mathematics its,Discrete Mathematics and Its Applications,1,True,True,1,False,False,Discrete Mathematics and Its Applications,0.0089
+Q108,misspelled,swapped letters,exact,discrete mathmeatics its,Discrete Mathematics and Its Applications,,False,False,0,False,False,,0.0051
+Q108,misspelled,swapped letters,tolerant,discrete mathmeatics its,Discrete Mathematics and Its Applications,1,True,True,1,False,False,Discrete Mathematics and Its Applications,6.4320
+Q109,correct,none,exact,intelligent investor,The Intelligent Investor,1,True,True,1,False,False,The Intelligent Investor,0.0074
+Q109,correct,none,tolerant,intelligent investor,The Intelligent Investor,1,True,True,1,False,False,The Intelligent Investor,0.0070
+Q110,misspelled,two mistakes,exact,intelligent ivnestorf,The Intelligent Investor,,False,False,0,False,False,,0.0041
+Q110,misspelled,two mistakes,tolerant,intelligent ivnestorf,The Intelligent Investor,1,True,True,1,False,False,The Intelligent Investor,9.8494
+Q111,correct,none,exact,signal noise,The Signal and the Noise,1,True,True,1,False,False,The Signal and the Noise,0.0066
+Q111,correct,none,tolerant,signal noise,The Signal and the Noise,1,True,True,1,False,False,The Signal and the Noise,0.0064
+Q112,misspelled,missing letter,exact,signal oise,The Signal and the Noise,,False,False,0,False,False,,0.0038
+Q112,misspelled,missing letter,tolerant,signal oise,The Signal and the Noise,1,True,True,1,False,False,The Signal and the Noise,2.2924
+Q113,correct,none,exact,programming pearls,Programming Pearls,1,True,True,1,False,False,Programming Pearls,0.0071
+Q113,correct,none,tolerant,programming pearls,Programming Pearls,1,True,True,1,False,False,Programming Pearls,0.0069
+Q114,misspelled,extra letter,exact,progframming pearls,Programming Pearls,,False,False,0,False,False,,0.0040
+Q114,misspelled,extra letter,tolerant,progframming pearls,Programming Pearls,1,True,True,1,False,False,Programming Pearls,4.4218
+Q115,correct,none,exact,7 habits highly,The 7 Habits of Highly Effective People,1,True,True,1,False,False,The 7 Habits of Highly Effective People,0.0084
+Q115,correct,none,tolerant,7 habits highly,The 7 Habits of Highly Effective People,1,True,True,1,False,False,The 7 Habits of Highly Effective People,0.0082
+Q116,misspelled,wrong letter,exact,7 habjts highly,The 7 Habits of Highly Effective People,,False,False,0,False,False,,0.0044
+Q116,misspelled,wrong letter,tolerant,7 habjts highly,The 7 Habits of Highly Effective People,1,True,True,1,False,False,The 7 Habits of Highly Effective People,6.3138
+Q117,correct,none,exact,algorithms live,Algorithms to Live By,1,True,True,1,False,False,Algorithms to Live By,0.0067
+Q117,correct,none,tolerant,algorithms live,Algorithms to Live By,1,True,True,1,False,False,Algorithms to Live By,0.0067
+Q118,misspelled,swapped letters,exact,algorithms liev,Algorithms to Live By,,False,False,0,False,False,,0.0037
+Q118,misspelled,swapped letters,tolerant,algorithms liev,Algorithms to Live By,1,True,True,1,False,False,Algorithms to Live By,2.2903
+Q119,correct,none,exact,inheritance loss,The Inheritance of Loss,1,True,True,1,False,False,The Inheritance of Loss,0.0070
+Q119,correct,none,tolerant,inheritance loss,The Inheritance of Loss,1,True,True,1,False,False,The Inheritance of Loss,0.0068
+Q120,misspelled,two mistakes,exact,inerityance loss,The Inheritance of Loss,,False,False,0,False,False,,0.0038
+Q120,misspelled,two mistakes,tolerant,inerityance loss,The Inheritance of Loss,1,True,True,1,False,False,The Inheritance of Loss,6.4384
+Q121,absent,none,exact,harry potter chamber,Harry Potter and the Chamber of Secrets,,False,False,0,False,False,,0.0050
+Q121,absent,none,tolerant,harry potter chamber,Harry Potter and the Chamber of Secrets,,False,False,0,False,False,,7.2991
+Q122,absent,none,exact,da vinci code,The Da Vinci Code,,False,False,0,False,False,,0.0043
+Q122,absent,none,tolerant,da vinci code,The Da Vinci Code,,False,False,0,False,False,,4.6113
+Q123,absent,none,exact,gone girl,Gone Girl,,False,False,0,False,False,,0.0032
+Q123,absent,none,tolerant,gone girl,Gone Girl,,False,False,0,False,False,,4.5598
+Q124,absent,none,exact,hunger games,The Hunger Games,,False,False,0,False,False,,0.0034
+Q124,absent,none,tolerant,hunger games,The Hunger Games,,False,False,0,False,False,,10.8856
+Q125,absent,none,exact,fault our stars,The Fault in Our Stars,,False,False,0,False,False,,0.0043
