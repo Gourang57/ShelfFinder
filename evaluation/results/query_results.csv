@@ -248,3 +248,54 @@ Q123,absent,none,tolerant,gone girl,Gone Girl,,False,False,0,False,False,,4.5598
 Q124,absent,none,exact,hunger games,The Hunger Games,,False,False,0,False,False,,0.0034
 Q124,absent,none,tolerant,hunger games,The Hunger Games,,False,False,0,False,False,,10.8856
 Q125,absent,none,exact,fault our stars,The Fault in Our Stars,,False,False,0,False,False,,0.0043
+Q125,absent,none,tolerant,fault our stars,The Fault in Our Stars,,False,False,0,False,False,,9.3946
+Q126,absent,none,exact,girl train,The Girl on the Train,,False,False,0,False,False,,0.0035
+Q126,absent,none,tolerant,girl train,The Girl on the Train,,False,False,0,False,False,,2.3041
+Q127,absent,none,exact,hitchhikers guide galaxy,The Hitchhiker's Guide to the Galaxy,,False,False,0,False,False,,0.0052
+Q127,absent,none,tolerant,hitchhikers guide galaxy,The Hitchhiker's Guide to the Galaxy,,False,False,0,False,False,,12.7326
+Q128,absent,none,exact,thousand splendid suns,A Thousand Splendid Suns,,False,False,0,False,False,,0.0048
+Q128,absent,none,tolerant,thousand splendid suns,A Thousand Splendid Suns,,False,False,0,False,False,,24.6920
+Q129,absent,none,exact,book thief,The Book Thief,,False,False,0,False,False,,0.0034
+Q129,absent,none,tolerant,book thief,The Book Thief,,False,False,0,False,False,,4.5356
+Q130,absent,none,exact,becoming,Becoming,,False,False,0,False,False,,0.0024
+Q130,absent,none,tolerant,becoming,Becoming,,False,False,0,False,False,,11.1809
+Q131,absent,none,exact,educated,Educated,,False,False,0,False,False,,0.0024
+Q131,absent,none,tolerant,educated,Educated,,False,False,0,False,False,,11.1937
+Q132,absent,none,exact,silent patient,The Silent Patient,,False,False,0,False,False,,0.0036
+Q132,absent,none,tolerant,silent patient,The Silent Patient,,False,False,0,False,False,,13.7269
+Q133,absent,none,exact,where crawdads sing,Where the Crawdads Sing,,False,False,0,False,False,,0.0049
+Q133,absent,none,tolerant,where crawdads sing,Where the Crawdads Sing,,False,False,0,False,False,,18.2886
+Q134,absent,none,exact,midnight library,The Midnight Library,,False,False,0,False,False,,0.0037
+Q134,absent,none,tolerant,midnight library,The Midnight Library,,False,False,0,False,False,,18.5676
+Q135,absent,none,exact,monk who sold,The Monk Who Sold His Ferrari,,False,False,0,False,False,,0.0042
+Q135,absent,none,tolerant,monk who sold,The Monk Who Sold His Ferrari,,False,False,0,False,False,,4.8713
+Q136,absent,none,exact,2 states,2 States,,False,False,0,False,False,,0.0031
+Q136,absent,none,tolerant,2 states,2 States,,False,False,0,False,False,,6.4143
+Q137,absent,none,exact,palace illusions,The Palace of Illusions,,False,False,0,False,False,,0.0038
+Q137,absent,none,tolerant,palace illusions,The Palace of Illusions,,False,False,0,False,False,,16.2396
+Q138,absent,none,exact,immortals meluha,The Immortals of Meluha,,False,False,0,False,False,,0.0037
+Q138,absent,none,tolerant,immortals meluha,The Immortals of Meluha,,False,False,0,False,False,,16.1673
+Q139,absent,none,exact,secret,The Secret,,False,False,0,False,False,,0.0023
+Q139,absent,none,tolerant,secret,The Secret,,False,False,0,False,False,,6.3540
+Q140,absent,none,exact,eat that frog,Eat That Frog!,,False,False,0,False,False,,0.0041
+Q140,absent,none,tolerant,eat that frog,Eat That Frog!,,False,False,0,False,False,,4.8713
+Q141,absent,none,exact,power now,The Power of Now,,False,False,0,False,False,,0.0033
+Q141,absent,none,tolerant,power now,The Power of Now,,False,False,0,False,False,,0.3238
+Q142,absent,none,exact,dune,Dune,,False,False,0,False,False,,0.0021
+Q142,absent,none,tolerant,dune,Dune,,False,False,0,False,False,,2.2769
+Q143,absent,none,exact,martian,The Martian,,False,False,0,False,False,,0.0024
+Q143,absent,none,tolerant,martian,The Martian,,False,False,6,False,True,Clean Architecture,7.3398
+Q144,absent,none,exact,ready player one,Ready Player One,,False,False,0,False,False,,0.0044
+Q144,absent,none,tolerant,ready player one,Ready Player One,,False,False,0,False,False,,10.9672
+Q145,absent,none,exact,norwegian wood,Norwegian Wood,,False,False,0,False,False,,0.0036
+Q145,absent,none,tolerant,norwegian wood,Norwegian Wood,,False,False,0,False,False,,12.2168
+Q146,absent,none,exact,shantaram,Shantaram,,False,False,0,False,False,,0.0025
+Q146,absent,none,tolerant,shantaram,Shantaram,,False,False,0,False,False,,9.9402
+Q147,absent,none,exact,ikigai,Ikigai,,False,False,0,False,False,,0.0023
+Q147,absent,none,tolerant,ikigai,Ikigai,,False,False,0,False,False,,6.3336
+Q148,absent,none,exact,sophies world,Sophie's World,,False,False,0,False,False,,0.0037
+Q148,absent,none,tolerant,sophies world,Sophie's World,,False,False,0,False,False,,7.2843
+Q149,absent,none,exact,little prince,The Little Prince,,False,False,0,False,False,,0.0044
+Q149,absent,none,tolerant,little prince,The Little Prince,,False,False,0,False,False,,12.7696
+Q150,absent,none,exact,shadow lines,The Shadow Lines,,False,False,0,False,False,,0.0035
+Q150,absent,none,tolerant,shadow lines,The Shadow Lines,,False,False,0,False,False,,10.9411
