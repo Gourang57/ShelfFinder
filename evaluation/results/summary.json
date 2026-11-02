@@ -61,3 +61,129 @@
       "success_at_3": 53,
       "success_at_3_pct": 88.33333333333333,
       "ci_low_pct": 77.82097940014187,
+      "ci_high_pct": 94.23235259654994,
+      "zero_results": 7,
+      "wrong_first_result": 0,
+      "mean_results": 0.95,
+      "mean_time_ms": 6.593727424166667
+    }
+  ],
+  "absent": [
+    {
+      "method": "exact",
+      "n": 30,
+      "false_matches": 0,
+      "mean_results": 0.0
+    },
+    {
+      "method": "tolerant",
+      "n": 30,
+      "false_matches": 1,
+      "mean_results": 0.2
+    }
+  ],
+  "by_typo_type": [
+    {
+      "typo_type": "missing letter",
+      "n": 12,
+      "exact": 0,
+      "tolerant": 11,
+      "without_swap_rule": 11
+    },
+    {
+      "typo_type": "extra letter",
+      "n": 12,
+      "exact": 0,
+      "tolerant": 12,
+      "without_swap_rule": 12
+    },
+    {
+      "typo_type": "wrong letter",
+      "n": 12,
+      "exact": 0,
+      "tolerant": 12,
+      "without_swap_rule": 12
+    },
+    {
+      "typo_type": "swapped letters",
+      "n": 12,
+      "exact": 0,
+      "tolerant": 12,
+      "without_swap_rule": 7
+    },
+    {
+      "typo_type": "two mistakes",
+      "n": 12,
+      "exact": 0,
+      "tolerant": 6,
+      "without_swap_rule": 4
+    }
+  ],
+  "mcnemar": {
+    "misspelled": {
+      "both_succeeded": 0,
+      "only_exact": 0,
+      "only_tolerant": 53,
+      "both_failed": 7,
+      "b": 0,
+      "c": 53,
+      "chi_square": 51.0188679245283,
+      "p_chi_square": 9.148237214324947e-13,
+      "p_exact": 2.220446049250313e-16
+    },
+    "correct": {
+      "both_succeeded": 60,
+      "only_exact": 0,
+      "only_tolerant": 0,
+      "both_failed": 0,
+      "b": 0,
+      "c": 0,
+      "chi_square": 0.0,
+      "p_chi_square": 1.0,
+      "p_exact": 1.0
+    }
+  },
+  "variants": [
+    {
+      "name": "ShelfFinder default",
+      "description": "1 change in 4-7 letter words, 2 in longer words; a swap counts as 1",
+      "misspelled": {
+        "n": 60,
+        "success_at_1": 53,
+        "success_at_3": 53,
+        "success_at_3_pct": 88.33333333333333,
+        "ci_low_pct": 77.82097940014187,
+        "ci_high_pct": 94.23235259654994,
+        "zero_results": 7,
+        "wrong_first_result": 0,
+        "mean_results": 0.95,
+        "mean_time_ms": null
+      },
+      "correct": {
+        "n": 60,
+        "success_at_1": 60,
+        "success_at_3": 60,
+        "success_at_3_pct": 100.0,
+        "ci_low_pct": 93.9826069522067,
+        "ci_high_pct": 99.99999999999999,
+        "zero_results": 0,
+        "wrong_first_result": 0,
+        "mean_results": 1.0333333333333334,
+        "mean_time_ms": null
+      },
+      "absent": {
+        "n": 30,
+        "false_matches": 1,
+        "mean_results": 0.2
+      },
+      "success_at_3_by_typo_type": {
+        "missing letter": 11,
+        "extra letter": 12,
+        "wrong letter": 12,
+        "swapped letters": 12,
+        "two mistakes": 6
+      }
+    },
+    {
+      "name": "Without the swap rule",
+      "description": "Same limits, but a swap counts as 2 changes (plain Levenshtein)",
