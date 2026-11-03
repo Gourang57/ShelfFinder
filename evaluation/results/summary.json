@@ -187,3 +187,129 @@
     {
       "name": "Without the swap rule",
       "description": "Same limits, but a swap counts as 2 changes (plain Levenshtein)",
+      "misspelled": {
+        "n": 60,
+        "success_at_1": 46,
+        "success_at_3": 46,
+        "success_at_3_pct": 76.66666666666667,
+        "ci_low_pct": 64.563488659608,
+        "ci_high_pct": 85.56056838156894,
+        "zero_results": 14,
+        "wrong_first_result": 0,
+        "mean_results": 0.8333333333333334,
+        "mean_time_ms": null
+      },
+      "correct": {
+        "n": 60,
+        "success_at_1": 60,
+        "success_at_3": 60,
+        "success_at_3_pct": 100.0,
+        "ci_low_pct": 93.9826069522067,
+        "ci_high_pct": 99.99999999999999,
+        "zero_results": 0,
+        "wrong_first_result": 0,
+        "mean_results": 1.0333333333333334,
+        "mean_time_ms": null
+      },
+      "absent": {
+        "n": 30,
+        "false_matches": 1,
+        "mean_results": 0.2
+      },
+      "success_at_3_by_typo_type": {
+        "missing letter": 11,
+        "extra letter": 12,
+        "wrong letter": 12,
+        "swapped letters": 7,
+        "two mistakes": 4
+      }
+    },
+    {
+      "name": "Strict limit",
+      "description": "At most 1 change in any word of 4+ letters",
+      "misspelled": {
+        "n": 60,
+        "success_at_1": 47,
+        "success_at_3": 47,
+        "success_at_3_pct": 78.33333333333333,
+        "ci_low_pct": 66.37973165265748,
+        "ci_high_pct": 86.87707895359299,
+        "zero_results": 13,
+        "wrong_first_result": 0,
+        "mean_results": 0.8333333333333334,
+        "mean_time_ms": null
+      },
+      "correct": {
+        "n": 60,
+        "success_at_1": 60,
+        "success_at_3": 60,
+        "success_at_3_pct": 100.0,
+        "ci_low_pct": 93.9826069522067,
+        "ci_high_pct": 99.99999999999999,
+        "zero_results": 0,
+        "wrong_first_result": 0,
+        "mean_results": 1.0333333333333334,
+        "mean_time_ms": null
+      },
+      "absent": {
+        "n": 30,
+        "false_matches": 1,
+        "mean_results": 0.2
+      },
+      "success_at_3_by_typo_type": {
+        "missing letter": 11,
+        "extra letter": 12,
+        "wrong letter": 12,
+        "swapped letters": 12,
+        "two mistakes": 0
+      }
+    },
+    {
+      "name": "Loose limit",
+      "description": "Up to 2 changes in any word of 4+ letters",
+      "misspelled": {
+        "n": 60,
+        "success_at_1": 59,
+        "success_at_3": 59,
+        "success_at_3_pct": 98.33333333333333,
+        "ci_low_pct": 91.14466177322052,
+        "ci_high_pct": 99.70519161391263,
+        "zero_results": 1,
+        "wrong_first_result": 0,
+        "mean_results": 1.05,
+        "mean_time_ms": null
+      },
+      "correct": {
+        "n": 60,
+        "success_at_1": 60,
+        "success_at_3": 60,
+        "success_at_3_pct": 100.0,
+        "ci_low_pct": 93.9826069522067,
+        "ci_high_pct": 99.99999999999999,
+        "zero_results": 0,
+        "wrong_first_result": 0,
+        "mean_results": 1.0333333333333334,
+        "mean_time_ms": null
+      },
+      "absent": {
+        "n": 30,
+        "false_matches": 2,
+        "mean_results": 0.5666666666666667
+      },
+      "success_at_3_by_typo_type": {
+        "missing letter": 11,
+        "extra letter": 12,
+        "wrong letter": 12,
+        "swapped letters": 12,
+        "two mistakes": 12
+      }
+    }
+  ],
+  "failures": [
+    {
+      "query_id": "Q010",
+      "kind": "misspelled (two mistakes)",
+      "method": "tolerant",
+      "query": "god smao things",
+      "book_title": "The God of Small Things",
+      "rank": null,
