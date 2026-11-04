@@ -313,3 +313,71 @@
       "query": "god smao things",
       "book_title": "The God of Small Things",
       "rank": null,
+      "reason": "\"smao\" is 2 changes from \"small\", but a 4-letter word is allowed only 1"
+    },
+    {
+      "query_id": "Q020",
+      "kind": "misspelled (two mistakes)",
+      "method": "tolerant",
+      "query": "rich dad pofo",
+      "book_title": "Rich Dad Poor Dad",
+      "rank": null,
+      "reason": "\"pofo\" is 2 changes from \"poor\", but a 4-letter word is allowed only 1"
+    },
+    {
+      "query_id": "Q030",
+      "kind": "misspelled (two mistakes)",
+      "method": "tolerant",
+      "query": "powrd habit",
+      "book_title": "The Power of Habit",
+      "rank": null,
+      "reason": "\"powrd\" is 2 changes from \"power\", but a 5-letter word is allowed only 1"
+    },
+    {
+      "query_id": "Q040",
+      "kind": "misspelled (two mistakes)",
+      "method": "tolerant",
+      "query": "javascript good pzrtrs",
+      "book_title": "JavaScript: The Good Parts",
+      "rank": null,
+      "reason": "\"pzrtrs\" is 2 changes from \"parts\", but a 6-letter word is allowed only 1"
+    },
+    {
+      "query_id": "Q080",
+      "kind": "misspelled (two mistakes)",
+      "method": "tolerant",
+      "query": "great gatdy",
+      "book_title": "The Great Gatsby",
+      "rank": null,
+      "reason": "\"gatdy\" is 2 changes from \"gatsby\", but a 5-letter word is allowed only 1"
+    },
+    {
+      "query_id": "Q090",
+      "kind": "misspelled (two mistakes)",
+      "method": "tolerant",
+      "query": "algorithm design nanal",
+      "book_title": "The Algorithm Design Manual",
+      "rank": null,
+      "reason": "\"nanal\" is 2 changes from \"manual\", but a 5-letter word is allowed only 1"
+    },
+    {
+      "query_id": "Q092",
+      "kind": "misspelled (missing letter)",
+      "method": "tolerant",
+      "query": "eep work",
+      "book_title": "Deep Work",
+      "rank": null,
+      "reason": "\"eep\" is 1 changes from \"deep\", but a 3-letter word is allowed only 0"
+    }
+  ],
+  "false_matches": [
+    {
+      "query_id": "Q143",
+      "method": "tolerant",
+      "query": "martian",
+      "book_title": "The Martian",
+      "top_result": "Clean Architecture",
+      "results": 6
+    }
+  ]
+}
