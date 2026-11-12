@@ -146,3 +146,151 @@ def summarize_absent(rows):
 
 
 def paired_test(rows, query_type):
+    """McNemar's test comparing the two methods on one type of query."""
+    by_query = {}
+    for row in rows:
+        if row["query_type"] == query_type:
+            by_query.setdefault(row["query_id"], {})[row["method"]] = row["success_at_3"]
+    pairs = list(by_query.values())
+    table = {
+        "both_succeeded": sum(p["exact"] and p["tolerant"] for p in pairs),
+        "only_exact": sum(p["exact"] and not p["tolerant"] for p in pairs),
+        "only_tolerant": sum(p["tolerant"] and not p["exact"] for p in pairs),
+        "both_failed": sum(not p["exact"] and not p["tolerant"] for p in pairs),
+    }
+    test = mcnemar_test(table["only_exact"], table["only_tolerant"])
+    return {**table, **test}
+
+
+def failure_reason(query, row, engine):
+    """Explain in one sentence why a search missed the intended book."""
+    rank = row["rank"]
+    if query["query_type"] == "misspelled":
+        typed, original = query["typed_word"], query["original_word"]
+        if query["real_word_error"] == "yes":
+            return f'"{typed}" is itself a word in the catalog, so it was trusted as typed'
+        changes = edit_distance(typed, original, engine.count_swaps)
+        limit = engine.edit_rule(typed)
+        if changes > limit:
+            return (
+                f'"{typed}" is {changes} changes from "{original}", but a '
+                f"{len(typed)}-letter word is allowed only {limit}"
+            )
+    if rank is None:
+        return "the intended book was not among the results"
+    return f"found at rank {rank}: other books matched with fewer changes or shorter titles"
+
+
+def evaluate_variants(books, queries):
+    """Sensitivity analysis: typo-tolerant search under different settings."""
+    summaries = []
+    for name, description, rule, count_swaps in VARIANTS:
+        engine = SearchEngine(books, edit_rule=rule, count_swaps=count_swaps)
+        rows = run_queries(engine, queries, methods=["tolerant"], measure_time=False)
+        misspelled = summarize([r for r in rows if r["query_type"] == "misspelled"])
+        correct = summarize([r for r in rows if r["query_type"] == "correct"])
+        absent = summarize_absent([r for r in rows if r["query_type"] == "absent"])
+        by_type = {}
+        for row in rows:
+            if row["query_type"] == "misspelled":
+                by_type.setdefault(row["typo_type"], 0)
+                by_type[row["typo_type"]] += row["success_at_3"]
+        summaries.append(
+            {
+                "name": name,
+                "description": description,
+                "misspelled": misspelled,
+                "correct": correct,
+                "absent": absent,
+                "success_at_3_by_typo_type": by_type,
+            }
+        )
+    return summaries
+
+
+def percent(count, total):
+    return f"{count} ({100 * count / total:.1f}%)" if total else "0"
+
+
+def write_markdown(summary, path):
+    """Write the summary tables as a Markdown file."""
+    lines = [
+        "# Evaluation summary",
+        "",
+        f"Generated: {summary['generated']}  ",
+        f"Computer: {summary['environment']}",
+        "",
+        f"Catalog: {summary['catalog_size']} books. Sample: {summary['sample_books']} books, "
+        f"{summary['query_count']} queries ({summary['correct_queries']} correct + "
+        f"{summary['misspelled_queries']} misspelled + {summary['absent_queries']} for books "
+        f"the library does not have), {summary['search_count']} searches.",
+        "",
+        "## Results by query type and method",
+        "",
+        "| Query type | Method | n | Success@1 | Success@3 | 95% CI (Success@3) | Zero results | Wrong first result | Mean results shown | Mean time (ms) |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for group in summary["by_group"]:
+        n = group["n"]
+        lines.append(
+            f"| {group['query_type']} | {METHOD_NAMES[group['method']]} | {n} | "
+            f"{percent(group['success_at_1'], n)} | {percent(group['success_at_3'], n)} | "
+            f"{group['ci_low_pct']:.1f}% to {group['ci_high_pct']:.1f}% | "
+            f"{percent(group['zero_results'], n)} | {percent(group['wrong_first_result'], n)} | "
+            f"{group['mean_results']:.2f} | {group['mean_time_ms']:.3f} |"
+        )
+
+    lines += [
+        "",
+        "## Books the library does not have (right answer: no results)",
+        "",
+        "| Method | n | False matches (some book shown) | Mean results shown |",
+        "|---|---|---|---|",
+    ]
+    for group in summary["absent"]:
+        lines.append(
+            f"| {METHOD_NAMES[group['method']]} | {group['n']} | "
+            f"{percent(group['false_matches'], group['n'])} | {group['mean_results']:.2f} |"
+        )
+
+    lines += [
+        "",
+        "## Misspelled queries: Success@3 by kind of mistake",
+        "",
+        "| Kind of mistake | n | Exact search | Typo-tolerant search | Without the swap rule |",
+        "|---|---|---|---|---|",
+    ]
+    for item in summary["by_typo_type"]:
+        n = item["n"]
+        lines.append(
+            f"| {item['typo_type']} | {n} | {percent(item['exact'], n)} | "
+            f"{percent(item['tolerant'], n)} | {percent(item['without_swap_rule'], n)} |"
+        )
+
+    for query_type in ["misspelled", "correct"]:
+        test = summary["mcnemar"][query_type]
+        lines += [
+            "",
+            f"## McNemar's test: {query_type} queries (outcome: Success@3)",
+            "",
+            "| | Typo-tolerant succeeded | Typo-tolerant failed |",
+            "|---|---|---|",
+            f"| Exact succeeded | {test['both_succeeded']} | {test['only_exact']} |",
+            f"| Exact failed | {test['only_tolerant']} | {test['both_failed']} |",
+            "",
+        ]
+        if test["b"] + test["c"] == 0:
+            lines.append("The methods never disagreed (b + c = 0), so there is no evidence of a difference (p = 1).")
+        else:
+            lines.append(
+                f"b = {test['b']}, c = {test['c']}; chi-square (continuity corrected) = "
+                f"{test['chi_square']:.3f}, df = 1, p {format_p(test['p_chi_square'])}; "
+                f"exact binomial p {format_p(test['p_exact'])}."
+            )
+
+    lines += [
+        "",
+        "## Sensitivity analysis: typo-tolerant search with different settings",
+        "",
+        "| Setting | Rule | Misspelled Success@1 | Misspelled Success@3 | Wrong first result | Correct Success@3 | False matches (absent books) |",
+        "|---|---|---|---|---|---|---|",
