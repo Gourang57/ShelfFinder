@@ -294,3 +294,151 @@ def write_markdown(summary, path):
         "",
         "| Setting | Rule | Misspelled Success@1 | Misspelled Success@3 | Wrong first result | Correct Success@3 | False matches (absent books) |",
         "|---|---|---|---|---|---|---|",
+    ]
+    for variant in summary["variants"]:
+        mis, cor, absent = variant["misspelled"], variant["correct"], variant["absent"]
+        lines.append(
+            f"| {variant['name']} | {variant['description']} | {percent(mis['success_at_1'], mis['n'])} | "
+            f"{percent(mis['success_at_3'], mis['n'])} | {percent(mis['wrong_first_result'], mis['n'])} | "
+            f"{percent(cor['success_at_3'], cor['n'])} | {percent(absent['false_matches'], absent['n'])} |"
+        )
+
+    lines += [
+        "",
+        "## Searches that did not place the intended book in the top three",
+        "",
+        "(Exact search on misspelled queries is not listed: it fails by design.)",
+        "",
+        "| Query | Kind | Method | Typed query | Intended book | Rank | Reason |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for item in summary["failures"]:
+        lines.append(
+            f"| {item['query_id']} | {item['kind']} | {METHOD_NAMES[item['method']]} | {item['query']} | "
+            f"{item['book_title']} | {item['rank'] or 'not found'} | {item['reason']} |"
+        )
+    lines += [
+        "",
+        "## Books the library does not have, but a book was shown anyway",
+        "",
+        "| Query | Method | Typed query | Book searched for | First result shown | Results |",
+        "|---|---|---|---|---|---|",
+    ]
+    for item in summary["false_matches"]:
+        lines.append(
+            f"| {item['query_id']} | {METHOD_NAMES[item['method']]} | {item['query']} | "
+            f"{item['book_title']} | {item['top_result']} | {item['results']} |"
+        )
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main():
+    books = load_books()
+    queries = read_queries()
+    engine = SearchEngine(books)
+    rows = run_queries(engine, queries)
+
+    by_group = []
+    for query_type in ["correct", "misspelled"]:
+        for method in METHODS:
+            group = [r for r in rows if r["query_type"] == query_type and r["method"] == method]
+            by_group.append({"query_type": query_type, "method": method, **summarize(group)})
+
+    variants = evaluate_variants(books, queries)
+    no_swap = next(v for v in variants if v["name"] == "Without the swap rule")
+    by_typo_type = []
+    for typo_type in ["missing letter", "extra letter", "wrong letter", "swapped letters", "two mistakes"]:
+        group = [r for r in rows if r["typo_type"] == typo_type]
+        by_typo_type.append(
+            {
+                "typo_type": typo_type,
+                "n": len(group) // len(METHODS),
+                "exact": sum(r["success_at_3"] for r in group if r["method"] == "exact"),
+                "tolerant": sum(r["success_at_3"] for r in group if r["method"] == "tolerant"),
+                "without_swap_rule": no_swap["success_at_3_by_typo_type"].get(typo_type, 0),
+            }
+        )
+
+    absent = [
+        {"method": method, **summarize_absent(
+            [r for r in rows if r["query_type"] == "absent" and r["method"] == method])}
+        for method in METHODS
+    ]
+    false_matches = [
+        {key: row[key] for key in ["query_id", "method", "query", "book_title", "top_result", "results"]}
+        for row in rows
+        if row["false_match"]
+    ]
+
+    queries_by_id = {q["query_id"]: q for q in queries}
+    failures = []
+    for row in rows:
+        if row["query_type"] == "absent":
+            continue  # reported separately as false matches
+        exact_on_typo = row["method"] == "exact" and row["query_type"] == "misspelled"
+        if not row["success_at_3"] and not exact_on_typo:
+            query = queries_by_id[row["query_id"]]
+            kind = row["query_type"] if row["typo_type"] == "none" else f"misspelled ({row['typo_type']})"
+            failures.append(
+                {
+                    "query_id": row["query_id"],
+                    "kind": kind,
+                    "method": row["method"],
+                    "query": row["query"],
+                    "book_title": row["book_title"],
+                    "rank": row["rank"],
+                    "reason": failure_reason(query, row, engine),
+                }
+            )
+
+    summary = {
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "environment": f"{platform.system()} {platform.machine()}, Python {platform.python_version()}",
+        "catalog_size": len(books),
+        "sample_books": len({q["book_id"] for q in queries if q["book_id"]}),
+        "query_count": len(queries),
+        "correct_queries": sum(q["query_type"] == "correct" for q in queries),
+        "misspelled_queries": sum(q["query_type"] == "misspelled" for q in queries),
+        "absent_queries": sum(q["query_type"] == "absent" for q in queries),
+        "real_word_errors": sum(q["real_word_error"] == "yes" for q in queries),
+        "search_count": len(rows),
+        "repetitions_per_timing": REPETITIONS,
+        "by_group": by_group,
+        "absent": absent,
+        "by_typo_type": by_typo_type,
+        "mcnemar": {
+            "misspelled": paired_test(rows, "misspelled"),
+            "correct": paired_test(rows, "correct"),
+        },
+        "variants": variants,
+        "failures": failures,
+        "false_matches": false_matches,
+    }
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+    with open(RESULTS_DIR / "query_results.csv", "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({**row, "rank": row["rank"] or "", "time_ms": f"{row['time_ms']:.4f}"})
+    (RESULTS_DIR / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    write_markdown(summary, RESULTS_DIR / "summary.md")
+
+    for group in by_group:
+        print(
+            f"{group['query_type']:>10} | {METHOD_NAMES[group['method']]:<21} | "
+            f"Success@3 {percent(group['success_at_3'], group['n']):>12} | "
+            f"mean time {group['mean_time_ms']:.3f} ms"
+        )
+    for group in absent:
+        print(
+            f"{'absent':>10} | {METHOD_NAMES[group['method']]:<21} | "
+            f"false matches {group['false_matches']} of {group['n']}"
+        )
+    test = summary["mcnemar"]["misspelled"]
+    print(f"McNemar (misspelled): b = {test['b']}, c = {test['c']}, exact p {format_p(test['p_exact'])}")
+    print(f"Results written to {RESULTS_DIR}")
+
+
+if __name__ == "__main__":
+    main()
