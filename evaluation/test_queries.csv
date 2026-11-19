@@ -1,0 +1,50 @@
+query_id,book_id,query_type,typo_type,original_word,typed_word,real_word_error,query,book_title
+Q001,31,correct,none,,,,structure interpretation computer,Structure and Interpretation of Computer Programs
+Q002,31,misspelled,missing letter,interpretation,interpreation,no,structure interpreation computer,Structure and Interpretation of Computer Programs
+Q003,82,correct,none,,,,clean code,Clean Code
+Q004,82,misspelled,extra letter,code,coded,no,clean coded,Clean Code
+Q005,129,correct,none,,,,weapons math destruction,Weapons of Math Destruction
+Q006,129,misspelled,wrong letter,destruction,destructuon,no,weapons math destructuon,Weapons of Math Destruction
+Q007,132,correct,none,,,,e commerce business,"E-Commerce: Business, Technology, Society"
+Q008,132,misspelled,swapped letters,commerce,cmomerce,no,e cmomerce business,"E-Commerce: Business, Technology, Society"
+Q009,166,correct,none,,,,god small things,The God of Small Things
+Q010,166,misspelled,two mistakes,small,smao,no,god smao things,The God of Small Things
+Q011,27,correct,none,,,,php mysql web,PHP and MySQL Web Development
+Q012,27,misspelled,missing letter,mysql,mysl,no,php mysl web,PHP and MySQL Web Development
+Q013,58,correct,none,,,,digital logic computer,Digital Logic and Computer Design
+Q014,58,misspelled,extra letter,digital,digitalk,no,digitalk logic computer,Digital Logic and Computer Design
+Q015,154,correct,none,,,,hackers heroes computer,Hackers: Heroes of the Computer Revolution
+Q016,154,misspelled,wrong letter,computer,computef,no,hackers heroes computef,Hackers: Heroes of the Computer Revolution
+Q017,160,correct,none,,,,wings fire,Wings of Fire
+Q018,160,misspelled,swapped letters,fire,fier,no,wings fier,Wings of Fire
+Q019,143,correct,none,,,,rich dad poor,Rich Dad Poor Dad
+Q020,143,misspelled,two mistakes,poor,pofo,no,rich dad pofo,Rich Dad Poor Dad
+Q021,108,correct,none,,,,programming language pragmatics,Programming Language Pragmatics
+Q022,108,misspelled,missing letter,programming,progamming,no,progamming language pragmatics,Programming Language Pragmatics
+Q023,147,correct,none,,,,atomic habits,Atomic Habits
+Q024,147,misspelled,extra letter,habits,hgabits,no,atomic hgabits,Atomic Habits
+Q025,141,correct,none,,,,good great,Good to Great
+Q026,141,misspelled,wrong letter,good,gooc,no,gooc great,Good to Great
+Q027,126,correct,none,,,,storytelling data,Storytelling with Data
+Q028,126,misspelled,swapped letters,data,dtaa,no,storytelling dtaa,Storytelling with Data
+Q029,151,correct,none,,,,power habit,The Power of Habit
+Q030,151,misspelled,two mistakes,power,powrd,no,powrd habit,The Power of Habit
+Q031,113,correct,none,,,,mathematics machine learning,Mathematics for Machine Learning
+Q032,113,misspelled,missing letter,machine,machne,no,mathematics machne learning,Mathematics for Machine Learning
+Q033,62,correct,none,,,,computer networks,Computer Networks
+Q034,62,misspelled,extra letter,computer,compuhter,no,compuhter networks,Computer Networks
+Q035,1,correct,none,,,,c programming language,The C Programming Language
+Q036,1,misspelled,wrong letter,language,lznguage,no,c programming lznguage,The C Programming Language
+Q037,158,correct,none,,,,mans search meaning,Man's Search for Meaning
+Q038,158,misspelled,swapped letters,meaning,meanign,no,mans search meanign,Man's Search for Meaning
+Q039,21,correct,none,,,,javascript good parts,JavaScript: The Good Parts
+Q040,21,misspelled,two mistakes,parts,pzrtrs,no,javascript good pzrtrs,JavaScript: The Good Parts
+Q041,29,correct,none,,,,rust programming language,The Rust Programming Language
+Q042,29,misspelled,missing letter,language,langage,no,rust programming langage,The Rust Programming Language
+Q043,74,correct,none,,,,database management systems,Database Management Systems
+Q044,74,misspelled,extra letter,management,managewment,no,database managewment systems,Database Management Systems
+Q045,26,correct,none,,,,node js design,Node.js Design Patterns
+Q046,26,misspelled,wrong letter,node,nodr,no,nodr js design,Node.js Design Patterns
+Q047,116,correct,none,,,,pattern recognition machine,Pattern Recognition and Machine Learning
+Q048,116,misspelled,swapped letters,recognition,ercognition,no,pattern ercognition machine,Pattern Recognition and Machine Learning
+Q049,3,correct,none,,,,programming ansi c,Programming in ANSI C
