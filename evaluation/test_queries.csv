@@ -48,3 +48,104 @@ Q046,26,misspelled,wrong letter,node,nodr,no,nodr js design,Node.js Design Patte
 Q047,116,correct,none,,,,pattern recognition machine,Pattern Recognition and Machine Learning
 Q048,116,misspelled,swapped letters,recognition,ercognition,no,pattern ercognition machine,Pattern Recognition and Machine Learning
 Q049,3,correct,none,,,,programming ansi c,Programming in ANSI C
+Q050,3,misspelled,two mistakes,programming,preograming,no,preograming ansi c,Programming in ANSI C
+Q051,187,correct,none,,,,alices adventures wonderland,Alice's Adventures in Wonderland
+Q052,187,misspelled,missing letter,adventures,advenures,no,alices advenures wonderland,Alice's Adventures in Wonderland
+Q053,174,correct,none,,,,gitanjali,Gitanjali
+Q054,174,misspelled,extra letter,gitanjali,gyitanjali,no,gyitanjali,Gitanjali
+Q055,81,correct,none,,,,software engineering,Software Engineering
+Q056,81,misspelled,wrong letter,engineering,enbineering,no,software enbineering,Software Engineering
+Q057,54,correct,none,,,,computer organization architecture,Computer Organization and Architecture
+Q058,54,misspelled,swapped letters,computer,comupter,no,comupter organization architecture,Computer Organization and Architecture
+Q059,102,correct,none,,,,compilers principles techniques,"Compilers: Principles, Techniques, and Tools"
+Q060,102,misspelled,two mistakes,techniques,tdchniquess,no,compilers principles tdchniquess,"Compilers: Principles, Techniques, and Tools"
+Q061,65,correct,none,,,,data communications networking,Data Communications and Networking
+Q062,65,misspelled,missing letter,networking,neworking,no,data communications neworking,Data Communications and Networking
+Q063,90,correct,none,,,,working effectively legacy,Working Effectively with Legacy Code
+Q064,90,misspelled,extra letter,working,workingb,no,workingb effectively legacy,Working Effectively with Legacy Code
+Q065,92,correct,none,,,,domain driven design,Domain-Driven Design
+Q066,92,misspelled,wrong letter,driven,drivdn,no,domain drivdn design,Domain-Driven Design
+Q067,97,correct,none,,,,design everyday things,The Design of Everyday Things
+Q068,97,misspelled,swapped letters,everyday,everydya,no,design everydya things,The Design of Everyday Things
+Q069,197,correct,none,,,,one hundred years,One Hundred Years of Solitude
+Q070,197,misspelled,two mistakes,hundred,hgudnred,no,one hgudnred years,One Hundred Years of Solitude
+Q071,164,correct,none,,,,india after gandhi,India After Gandhi
+Q072,164,misspelled,missing letter,india,ndia,no,ndia after gandhi,India After Gandhi
+Q073,20,correct,none,,,,eloquent javascript,Eloquent JavaScript
+Q074,20,misspelled,extra letter,javascript,javascxript,no,eloquent javascxript,Eloquent JavaScript
+Q075,88,correct,none,,,,design patterns elements,Design Patterns: Elements of Reusable Object-Oriented Software
+Q076,88,misspelled,wrong letter,design,desihn,no,desihn patterns elements,Design Patterns: Elements of Reusable Object-Oriented Software
+Q077,23,correct,none,,,,html css design,HTML and CSS: Design and Build Websites
+Q078,23,misspelled,swapped letters,design,deisgn,no,html css deisgn,HTML and CSS: Design and Build Websites
+Q079,191,correct,none,,,,great gatsby,The Great Gatsby
+Q080,191,misspelled,two mistakes,gatsby,gatdy,no,great gatdy,The Great Gatsby
+Q081,138,correct,none,,,,financial management theory,Financial Management: Theory and Practice
+Q082,138,misspelled,missing letter,theory,teory,no,financial management teory,Financial Management: Theory and Practice
+Q083,75,correct,none,,,,introduction database systems,An Introduction to Database Systems
+Q084,75,misspelled,extra letter,introduction,introductioon,no,introductioon database systems,An Introduction to Database Systems
+Q085,179,correct,none,,,,pride prejudice,Pride and Prejudice
+Q086,179,misspelled,wrong letter,prejudice,prejufice,no,pride prejufice,Pride and Prejudice
+Q087,118,correct,none,,,,hands machine learning,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow"
+Q088,118,misspelled,swapped letters,learning,laerning,no,hands machine laerning,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow"
+Q089,37,correct,none,,,,algorithm design manual,The Algorithm Design Manual
+Q090,37,misspelled,two mistakes,manual,nanal,no,algorithm design nanal,The Algorithm Design Manual
+Q091,148,correct,none,,,,deep work,Deep Work
+Q092,148,misspelled,missing letter,deep,eep,no,eep work,Deep Work
+Q093,80,correct,none,,,,software engineering practitioners,Software Engineering: A Practitioner's Approach
+Q094,80,misspelled,extra letter,practitioners,practitioiners,no,software engineering practitioiners,Software Engineering: A Practitioner's Approach
+Q095,7,correct,none,,,,effective c++,Effective C++
+Q096,7,misspelled,wrong letter,effective,effdctive,no,effdctive c++,Effective C++
+Q097,95,correct,none,,,,continuous delivery,Continuous Delivery
+Q098,95,misspelled,swapped letters,continuous,cotninuous,no,cotninuous delivery,Continuous Delivery
+Q099,94,correct,none,,,,phoenix project,The Phoenix Project
+Q100,94,misspelled,two mistakes,phoenix,phoemixz,no,phoemixz project,The Phoenix Project
+Q101,119,correct,none,,,,introduction machine learning,Introduction to Machine Learning with Python
+Q102,119,misspelled,missing letter,machine,mahine,no,introduction mahine learning,Introduction to Machine Learning with Python
+Q103,109,correct,none,,,,computer graphics principles,Computer Graphics: Principles and Practice
+Q104,109,misspelled,extra letter,computer,computyer,no,computyer graphics principles,Computer Graphics: Principles and Practice
+Q105,24,correct,none,,,,head first html,Head First HTML and CSS
+Q106,24,misspelled,wrong letter,first,firdt,no,head firdt html,Head First HTML and CSS
+Q107,103,correct,none,,,,discrete mathematics its,Discrete Mathematics and Its Applications
+Q108,103,misspelled,swapped letters,mathematics,mathmeatics,no,discrete mathmeatics its,Discrete Mathematics and Its Applications
+Q109,142,correct,none,,,,intelligent investor,The Intelligent Investor
+Q110,142,misspelled,two mistakes,investor,ivnestorf,no,intelligent ivnestorf,The Intelligent Investor
+Q111,128,correct,none,,,,signal noise,The Signal and the Noise
+Q112,128,misspelled,missing letter,noise,oise,no,signal oise,The Signal and the Noise
+Q113,30,correct,none,,,,programming pearls,Programming Pearls
+Q114,30,misspelled,extra letter,programming,progframming,no,progframming pearls,Programming Pearls
+Q115,149,correct,none,,,,7 habits highly,The 7 Habits of Highly Effective People
+Q116,149,misspelled,wrong letter,habits,habjts,no,7 habjts highly,The 7 Habits of Highly Effective People
+Q117,130,correct,none,,,,algorithms live,Algorithms to Live By
+Q118,130,misspelled,swapped letters,live,liev,no,algorithms liev,Algorithms to Live By
+Q119,175,correct,none,,,,inheritance loss,The Inheritance of Loss
+Q120,175,misspelled,two mistakes,inheritance,inerityance,no,inerityance loss,The Inheritance of Loss
+Q121,,absent,none,,,,harry potter chamber,Harry Potter and the Chamber of Secrets
+Q122,,absent,none,,,,da vinci code,The Da Vinci Code
+Q123,,absent,none,,,,gone girl,Gone Girl
+Q124,,absent,none,,,,hunger games,The Hunger Games
+Q125,,absent,none,,,,fault our stars,The Fault in Our Stars
+Q126,,absent,none,,,,girl train,The Girl on the Train
+Q127,,absent,none,,,,hitchhikers guide galaxy,The Hitchhiker's Guide to the Galaxy
+Q128,,absent,none,,,,thousand splendid suns,A Thousand Splendid Suns
+Q129,,absent,none,,,,book thief,The Book Thief
+Q130,,absent,none,,,,becoming,Becoming
+Q131,,absent,none,,,,educated,Educated
+Q132,,absent,none,,,,silent patient,The Silent Patient
+Q133,,absent,none,,,,where crawdads sing,Where the Crawdads Sing
+Q134,,absent,none,,,,midnight library,The Midnight Library
+Q135,,absent,none,,,,monk who sold,The Monk Who Sold His Ferrari
+Q136,,absent,none,,,,2 states,2 States
+Q137,,absent,none,,,,palace illusions,The Palace of Illusions
+Q138,,absent,none,,,,immortals meluha,The Immortals of Meluha
+Q139,,absent,none,,,,secret,The Secret
+Q140,,absent,none,,,,eat that frog,Eat That Frog!
+Q141,,absent,none,,,,power now,The Power of Now
+Q142,,absent,none,,,,dune,Dune
+Q143,,absent,none,,,,martian,The Martian
+Q144,,absent,none,,,,ready player one,Ready Player One
+Q145,,absent,none,,,,norwegian wood,Norwegian Wood
+Q146,,absent,none,,,,shantaram,Shantaram
+Q147,,absent,none,,,,ikigai,Ikigai
+Q148,,absent,none,,,,sophies world,Sophie's World
+Q149,,absent,none,,,,little prince,The Little Prince
+Q150,,absent,none,,,,shadow lines,The Shadow Lines
