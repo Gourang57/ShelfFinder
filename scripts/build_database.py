@@ -45,3 +45,50 @@ def read_books(csv_path=CSV_PATH):
         rows = list(csv.DictReader(file))
     for line_number, row in enumerate(rows, start=2):  # line 1 is the header
         missing = [column for column, value in row.items() if not (value or "").strip()]
+        if missing:
+            raise ValueError(f"books.csv line {line_number}: empty {', '.join(missing)}")
+    return rows
+
+
+def build_database(rows, db_path=DB_PATH):
+    """Create a fresh database file containing the given book rows."""
+    db_path = Path(db_path)
+    if db_path.exists():
+        db_path.unlink()  # start from an empty file every time
+
+    # Each subject gets a number; its shelf prefix is the part of the shelf
+    # code before the dash ("PRG-014" -> "PRG").
+    subject_ids = {}
+    for row in rows:
+        if row["subject"] not in subject_ids:
+            subject_ids[row["subject"]] = (len(subject_ids) + 1, row["shelf"].split("-")[0])
+
+    with closing(sqlite3.connect(db_path)) as connection:
+        connection.execute("PRAGMA foreign_keys = ON")
+        connection.executescript(SCHEMA)
+        # "?" placeholders let SQLite insert the values safely, which
+        # prevents SQL injection even if a title contains quote marks.
+        connection.executemany(
+            "INSERT INTO subjects (subject_id, name, shelf_prefix) VALUES (?, ?, ?)",
+            [(number, name, prefix) for name, (number, prefix) in subject_ids.items()],
+        )
+        connection.executemany(
+            "INSERT INTO books (book_id, title, author, subject_id, shelf) VALUES (?, ?, ?, ?, ?)",
+            [
+                (
+                    int(row["book_id"]),
+                    row["title"].strip(),
+                    row["author"].strip(),
+                    subject_ids[row["subject"]][0],
+                    row["shelf"].strip(),
+                )
+                for row in rows
+            ],
+        )
+        connection.commit()
+    return len(rows), len(subject_ids)
+
+
+if __name__ == "__main__":
+    book_count, subject_count = build_database(read_books())
+    print(f"Created {DB_PATH.name}: {book_count} books in {subject_count} subjects.")
