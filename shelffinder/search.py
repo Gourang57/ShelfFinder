@@ -84,3 +84,90 @@ class SearchEngine:
         self.words_of_book = {}  # book id -> set of words in its title and author
         self.title_length = {}  # book id -> number of words in its title
         # The word index works like the index at the back of a textbook:
+        # for every word, it lists the books in which that word appears.
+        self.word_index = defaultdict(set)
+
+        for book in self.books:
+            title_words = split_words(book.title)
+            words = set(title_words) | set(split_words(book.author))
+            self.book_by_id[book.book_id] = book
+            self.words_of_book[book.book_id] = words
+            self.title_length[book.book_id] = len(title_words)
+            for word in words:
+                self.word_index[word].add(book.book_id)
+
+    def candidate_words(self, typed, tolerant):
+        """Return {catalog word: letter changes} for words `typed` may mean."""
+        if typed in self.word_index:
+            # Correctly spelled catalog words are trusted as typed. This is
+            # why typo tolerance cannot change results for correct queries.
+            return {typed: 0}
+        if not tolerant:
+            return {}
+
+        limit = self.edit_rule(typed)
+        candidates = {}
+        for word in self.word_index:
+            # If the lengths differ by more than the limit, the words need
+            # more changes than allowed, so we can skip the full calculation.
+            if abs(len(word) - len(typed)) > limit:
+                continue
+            edits = edit_distance(typed, word, self.count_swaps)
+            if edits <= limit:
+                candidates[word] = edits
+        return candidates
+
+    def search(self, query, tolerant=True, max_results=MAX_RESULTS):
+        """Return a ranked list of SearchResult objects for the query."""
+        typed_words = split_words(query)[:MAX_QUERY_WORDS]
+        if not typed_words:
+            return []
+
+        # Step 2: possible meanings of every typed word.
+        options = [(typed, self.candidate_words(typed, tolerant)) for typed in typed_words]
+
+        # Step 3: books that contain every typed word (or a close spelling).
+        matching_ids = None
+        for _typed, candidates in options:
+            books_with_word = set()
+            for word in candidates:
+                books_with_word |= self.word_index[word]
+            if matching_ids is None:
+                matching_ids = books_with_word
+            else:
+                matching_ids &= books_with_word  # set intersection = "AND"
+
+        results = []
+        for book_id in matching_ids:
+            book_words = self.words_of_book[book_id]
+            matches = []
+            for typed, candidates in options:
+                # If several spellings fit this book, keep the closest one.
+                edits, word = min(
+                    (count, word) for word, count in candidates.items() if word in book_words
+                )
+                matches.append(WordMatch(typed, word, edits))
+            results.append(SearchResult(self.book_by_id[book_id], tuple(matches)))
+
+        # Step 4: rank the books.
+        results.sort(
+            key=lambda result: (
+                result.total_edits,
+                self.title_length[result.book.book_id],
+                result.book.title,
+            )
+        )
+        return results[:max_results]
+
+
+def did_you_mean(query, results):
+    """Rewrite the query with the corrections used by the best result.
+
+    Returns None when the best result needed no corrections. The website
+    shows this as a suggestion instead of silently changing the search,
+    because a typo can turn one real word into another ("form" / "farm").
+    """
+    if not results or not results[0].corrections:
+        return None
+    fixes = {match.typed: match.matched for match in results[0].corrections}
+    return " ".join(fixes.get(word, word) for word in normalize(query).split())
