@@ -1,0 +1,18 @@
+{# Reusable piece of HTML that draws a list of search results. #}
+{% macro result_list(results) %}
+<ol class="results">
+  {% for result in results %}
+  <li class="book">
+    <h3>{{ result.book.title }}</h3>
+    <p class="meta">{{ result.book.author }} · {{ result.book.subject }} · Shelf <strong>{{ result.book.shelf }}</strong></p>
+    {% if result.corrections %}
+    <p class="fixes">
+      {% for fix in result.corrections %}
+      <span class="fix">“{{ fix.typed }}” read as “{{ fix.matched }}” ({{ fix.edits }} change{% if fix.edits > 1 %}s{% endif %})</span>
+      {% endfor %}
+    </p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
