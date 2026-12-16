@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Evaluation{% endblock %}
+
+{% macro pct(count, total) -%}
+{{ count }} ({{ '%.1f'|format(100 * count / total if total else 0) }}%)
+{%- endmacro %}
+
+{% block content %}
+<h1>Evaluation: does typo tolerance help?</h1>
+
+{% if not summary %}
+<section class="panel">
+  <p>No results yet. From the project folder, run:</p>
+  <pre>python evaluation/make_test_queries.py
+python evaluation/run_evaluation.py</pre>
+</section>
+{% else %}
+{% set groups = {} %}
+{% for g in summary.by_group %}{% set _ = groups.update({g.query_type ~ '-' ~ g.method: g}) %}{% endfor %}
+
+<section class="panel">
+  <p>{{ summary.sample_books }} books were picked from the {{ summary.catalog_size }}-book catalog by simple random sampling.
+    Each was searched for twice: once spelled correctly and once with a typing mistake.
+    {{ summary.absent_queries }} more queries looked for popular books the library does <em>not</em> have.
+    All {{ summary.query_count }} queries were run through both methods ({{ summary.search_count }} searches).
+    A search counts as a success when the intended book appears in the first three results (Success@3).</p>
+
+  <div class="cards">
+    <div class="card"><span class="big">{{ '%.0f'|format(groups['misspelled-exact'].success_at_3_pct) }}% → {{ '%.1f'|format(groups['misspelled-tolerant'].success_at_3_pct) }}%</span>
+      misspelled queries that found the book (exact → typo-tolerant)</div>
+    <div class="card"><span class="big">{{ '%.0f'|format(groups['correct-exact'].success_at_3_pct) }}% = {{ '%.0f'|format(groups['correct-tolerant'].success_at_3_pct) }}%</span>
+      correctly spelled queries (no harm from tolerance)</div>
+    <div class="card"><span class="big">{{ summary.absent[0].false_matches }} vs {{ summary.absent[1].false_matches }} of {{ summary.absent[1].n }}</span>
+      absent books for which some other book was shown</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Results by query type and method</h2>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Query type</th><th>Method</th><th>n</th><th>Success@1</th><th>Success@3</th><th>95% CI (Success@3)</th><th>Zero results</th><th>Mean time (ms)</th></tr></thead>
+    <tbody>
+    {% for g in summary.by_group %}
+      <tr>
+        <td>{{ g.query_type }}</td><td>{{ 'Exact' if g.method == 'exact' else 'Typo-tolerant' }}</td><td>{{ g.n }}</td>
+        <td>{{ pct(g.success_at_1, g.n) }}</td><td>{{ pct(g.success_at_3, g.n) }}</td>
+        <td>{{ '%.1f'|format(g.ci_low_pct) }}–{{ '%.1f'|format(g.ci_high_pct) }}%</td>
+        <td>{{ pct(g.zero_results, g.n) }}</td><td>{{ '%.3f'|format(g.mean_time_ms) }}</td>
+      </tr>
+    {% endfor %}
