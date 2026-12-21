@@ -50,3 +50,56 @@ python evaluation/run_evaluation.py</pre>
         <td>{{ pct(g.zero_results, g.n) }}</td><td>{{ '%.3f'|format(g.mean_time_ms) }}</td>
       </tr>
     {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% set test = summary.mcnemar.misspelled %}
+  <p><strong>McNemar’s test (misspelled queries):</strong> the methods disagreed on {{ test.b + test.c }} queries;
+    typo-tolerant search won {{ test.c }} of them and exact search {{ test.b }}.
+    Exact binomial p {% if test.p_exact < 0.001 %}&lt; .001{% else %}= {{ '%.3f'|format(test.p_exact) }}{% endif %},
+    so the difference is very unlikely to be due to chance.</p>
+</section>
+
+<section class="panel">
+  <h2>Misspelled queries, by kind of mistake (Success@3)</h2>
+  <table class="data">
+    <thead><tr><th>Kind of mistake</th><th>n</th><th>Exact</th><th>Typo-tolerant</th><th>Without the swap rule</th></tr></thead>
+    <tbody>
+    {% for t in summary.by_typo_type %}
+      <tr><td>{{ t.typo_type }}</td><td>{{ t.n }}</td><td>{{ pct(t.exact, t.n) }}</td><td>{{ pct(t.tolerant, t.n) }}</td><td>{{ pct(t.without_swap_rule, t.n) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>Other settings tried (sensitivity analysis)</h2>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Setting</th><th>Rule</th><th>Misspelled Success@3</th><th>Correct Success@3</th><th>False matches (absent books)</th></tr></thead>
+    <tbody>
+    {% for v in summary.variants %}
+      <tr><td>{{ v.name }}</td><td>{{ v.description }}</td><td>{{ pct(v.misspelled.success_at_3, v.misspelled.n) }}</td>
+        <td>{{ pct(v.correct.success_at_3, v.correct.n) }}</td><td>{{ pct(v.absent.false_matches, v.absent.n) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="hint">The default settings were fixed before testing. Looser limits find more misspelled books but also show
+    more books for titles the library does not have.</p>
+</section>
+
+<section class="panel">
+  <h2>Where the typo-tolerant search failed</h2>
+  <ul class="failures">
+    {% for f in summary.failures %}
+      <li><strong>{{ f.query }}</strong> → {{ f.book_title }}: {{ f.reason }}.</li>
+    {% endfor %}
+    {% for f in summary.false_matches %}
+      <li><strong>{{ f.query }}</strong> (not in the library) → showed “{{ f.top_result }}” and {{ f.results - 1 }} other book(s).</li>
+    {% endfor %}
+  </ul>
+  <p class="hint">Generated {{ summary.generated }} on {{ summary.environment }}. Times depend on the computer used.</p>
+</section>
+{% endif %}
+{% endblock %}

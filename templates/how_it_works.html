@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}How it works{% endblock %}
+
+{% block content %}
+<h1>How ShelfFinder works</h1>
+
+<section class="panel">
+  <h2>The four steps of every search</h2>
+  <ol class="steps">
+    <li><strong>Clean the query.</strong> Lower-case it, remove accents and punctuation, split it into words,
+      and drop very common words such as “the” and “of”.</li>
+    <li><strong>Look up each word.</strong> If the word exists in the catalog, it is used as typed.
+      If it does not, the typo-tolerant search looks for catalog words that are only a few letter changes away.</li>
+    <li><strong>Keep books that match every word.</strong> A book is shown only if it contains all the typed words,
+      or close spellings of them, in its title or author name.</li>
+    <li><strong>Rank the books.</strong> Books needing fewer corrections come first, then shorter (more specific) titles.</li>
+  </ol>
+  <p>Exact search follows the same steps but skips the “close spelling” part of step 2. This is why the two columns on
+    the search page can be compared fairly: the only difference is how a single word is compared.</p>
+</section>
+
+<section class="panel">
+  <h2>How many mistakes are forgiven?</h2>
+  <table class="data">
+    <thead><tr><th>Length of the typed word</th><th>Changes allowed</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>1–3 letters</td><td>0 (must be exact)</td><td>“cat”, “car” and “bat” are too alike to correct safely</td></tr>
+      <tr><td>4–7 letters</td><td>1</td><td>“pythn” → “python”</td></tr>
+      <tr><td>8 letters or more</td><td>2</td><td>“opertaing” → “operating”</td></tr>
+    </tbody>
+  </table>
+  <p>A change is one of four typing mistakes: a <em>missing</em> letter, an <em>extra</em> letter,
+    a <em>wrong</em> letter, or two neighboring letters <em>swapped</em>.</p>
+</section>
+
+<section class="panel">
+  <h2>Try the edit-distance table</h2>
+  <form class="pair-form" action="{{ url_for('how_it_works_page') }}" method="get">
+    <label>Typed word <input name="typed" value="{{ typed }}" maxlength="20"></label>
+    <label>Catalog word <input name="target" value="{{ target }}" maxlength="20"></label>
+    <button type="submit">Compare</button>
+  </form>
+
