@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_results.html" import result_list %}
+
+{% block title %}{% if query %}{{ query }}{% else %}Search{% endif %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Find library books, even with spelling mistakes</h1>
+  <p class="lead">Type a title or an author. ShelfFinder shows what an ordinary exact search finds
+    next to what its typo-tolerant search finds.</p>
+
+  <form class="search-form" action="{{ url_for('search_page') }}" method="get" role="search">
+    <label for="q" class="visually-hidden">Title or author</label>
+    <input id="q" name="q" type="search" value="{{ query }}" maxlength="100"
+           placeholder="For example: pythn crash course" autocomplete="off" {% if not query %}autofocus{% endif %}>
+    <button type="submit">Search</button>
+  </form>
+
+  <p class="examples">Try:
+    {% for example in examples %}
+    <a href="{{ url_for('search_page', q=example) }}">{{ example }}</a>
+    {% endfor %}
+  </p>
+</section>
+
+{% if query %}
+  {% if suggestion and not exact_results %}
+  <p class="suggestion">Did you mean <a href="{{ url_for('search_page', q=suggestion) }}">{{ suggestion }}</a>?</p>
+  {% endif %}
+
+  <div class="comparison">
+    <section class="column" aria-labelledby="exact-heading">
+      <h2 id="exact-heading">Exact search <span class="count">{{ exact_results|length }} found</span></h2>
+      <p class="column-note">Every word must be spelled exactly as it is in the catalog.</p>
+      {% if exact_results %}
+        {{ result_list(exact_results) }}
+      {% else %}
+        <p class="empty">No books found. A single wrong letter is enough to hide a book from an exact search.</p>
+      {% endif %}
+    </section>
+
+    <section class="column tolerant" aria-labelledby="tolerant-heading">
+      <h2 id="tolerant-heading">Typo-tolerant search <span class="count">{{ tolerant_results|length }} found</span></h2>
+      <p class="column-note">Forgives small typing mistakes: 1 change in words of 4–7 letters, 2 changes in longer words.</p>
+      {% if tolerant_results %}
+        {{ result_list(tolerant_results) }}
+      {% else %}
+        <p class="empty">No books found, even allowing for typing mistakes.
+          The <a href="{{ url_for('how_it_works_page') }}">How it works</a> page explains the limits.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endif %}
+{% endblock %}

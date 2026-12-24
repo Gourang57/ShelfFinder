@@ -42,3 +42,47 @@
     <button type="submit">Compare</button>
   </form>
 
+  <p class="verdict">
+    “{{ typed }}” → “{{ target }}” needs <strong>{{ distance }} change{% if distance != 1 %}s{% endif %}</strong>.
+    A {{ typed|length }}-letter word is allowed {{ limit }}, so ShelfFinder
+    {% if distance <= limit %}<strong class="yes">would match</strong>{% else %}<strong class="no">would not match</strong>{% endif %}
+    these words.
+  </p>
+  {% if explanations %}
+  <ul class="explanations">
+    {% for line in explanations %}<li>{{ line }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  <div class="table-scroll">
+    <table class="dp-table" aria-label="Edit distance table">
+      <tr>
+        <th></th><th>–</th>
+        {% for letter in target %}<th>{{ letter }}</th>{% endfor %}
+      </tr>
+      {% for row in table %}
+      {% set i = loop.index0 %}
+      <tr>
+        <th>{% if i == 0 %}–{% else %}{{ typed[i - 1] }}{% endif %}</th>
+        {% for value in row %}
+        <td class="{% if (i, loop.index0) in path %}on-path{% endif %}{% if loop.last and i == table|length - 1 %} answer{% endif %}">{{ value }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <p class="hint">Each cell holds the number of changes needed to turn the first letters of the typed word (rows)
+    into the first letters of the catalog word (columns). A cell is the smallest of: the cell above + 1 (delete),
+    the cell to the left + 1 (insert), the cell diagonally above-left + 0 or 1 (keep or replace), or, when two
+    neighboring letters are swapped, the cell two rows up and two columns left + 1 (swap).
+    The bottom-right cell is the answer; highlighted cells show the cheapest path.</p>
+</section>
+
+<section class="panel">
+  <h2>Why suggest instead of silently correcting?</h2>
+  <p>A typing mistake can turn one real word into another: “form” and “farm” are one letter apart, yet both are real words.
+    The program can measure how similar two spellings are, but it cannot know which one the reader meant.
+    So when a typed word exists in the catalog it is trusted as typed, and when the search corrects a word
+    it says so, for example “pythn” read as “python”.</p>
+</section>
+{% endblock %}
