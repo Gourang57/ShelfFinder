@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Page not found</h1>
+  <p>That page does not exist. Go back to the <a href="{{ url_for('search_page') }}">search page</a>.</p>
+</section>
+{% endblock %}
